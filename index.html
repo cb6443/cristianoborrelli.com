@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALMOST history magazine</title>
+<meta name="claude:search" content="A trilingual history magazine about Imperial Rome built around the ALMOST novel series. Readers browse illustrated articles by category, watch Ask Clio shorts, read fact checks on Roman legends and find the books in promotional banners. Switch between English, Italian and German. Similar to a history news portal such as Ancient Origins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#191312,#f1e9e2);--soft:light-dark(#615550,#bdaea4);--red:#8e1f17;--redt:light-dark(#8e1f17,#ef8f82);--gold:#d9a441;--line:light-dark(#e7dfd9,#352a26);--panel:light-dark(#f7f2ee,#1d1716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0;font-weight:700}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.cat{font-size:13px;font-weight:600;color:var(--redt)}
+.rt{font-size:13px;color:var(--soft)}
+.thumb{display:block;width:100%;aspect-ratio:16/10;border-radius:4px;overflow:hidden}
+.thumb svg{display:block;width:100%;height:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
+.top{display:flex;align-items:center;gap:16px;padding-block:10px}
+.logo{font-family:Cinzel,serif;font-size:28px;letter-spacing:.06em;line-height:1;margin-right:auto}
+.logo small{display:block;font:600 12px "Source Sans 3",sans-serif;letter-spacing:0;opacity:.85;margin-top:4px}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:40px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 15px "Source Sans 3",sans-serif;border-radius:4px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+.nav{background:#6f1711}
+.nav .wrap{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:11px 0;font-weight:600;font-size:15px}
+.nav a:hover{text-decoration:underline}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#home">ALMOST<small data-t="tag">History of Imperial Rome</small></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-en" data-l="en" aria-pressed="true">EN</button>
+      <button id="l-it" data-l="it" aria-pressed="false">IT</button>
+      <button id="l-de" data-l="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><div class="wrap" id="navl"></div></nav>
+</header>
+
+<main id="home">
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-block:28px 36px}
+.lead .thumb{aspect-ratio:16/9}
+.lead h1{font-size:clamp(28px,3.6vw,42px);margin:10px 0 10px}
+.lead p{margin:0;color:var(--soft);font-size:18px}
+.stack3{display:grid;gap:18px;align-content:start}
+.mini{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.mini .thumb{aspect-ratio:1}
+.mini h3{font-size:18px;margin-top:3px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap feat" aria-label="Featured">
+  <a class="lead" id="lead" href="#"></a>
+  <div class="stack3" id="side"></div>
+</section>
+
+<style>
+.promo{background:#1d1412;color:#f1e9e2}
+.promo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:22px}
+.bk{width:74px;aspect-ratio:2/3;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 11px Cinzel,serif;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.promo h2{font-size:22px}
+.promo p{margin:4px 0 0;color:#cdbdb2}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;background:var(--gold);color:#191312;border:0;font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:700px){.promo .wrap{grid-template-columns:auto minmax(0,1fr)}.promo .btn{grid-column:1/-1;justify-self:start}}
+</style>
+<section class="promo" aria-label="Book">
+  <div class="wrap">
+    <div class="bk">ALMOST</div>
+    <div><h2 data-t="p1h">ALMOST · Book I: A New Name</h2><p data-t="p1p">AD 31. A slave secretary takes down a letter that could topple the most powerful man in Rome. Free with Kindle Unlimited.</p></div>
+    <a class="btn" href="https://www.amazon.com/s?k=ALMOST+A+New+Name" data-t="buy">Read on Kindle</a>
+  </div>
+</section>
+
+<style>
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px;padding-block:40px}
+.sec h2{font-size:24px;padding-bottom:8px;border-bottom:3px solid var(--red);margin-bottom:16px}
+.sec .big h3{font-size:22px;margin:10px 0 6px}
+.sec .big p{margin:0 0 8px;color:var(--soft)}
+.sec ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.sec li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font:600 17px/1.3 "Source Serif 4",serif}
+.sec li a:hover,.big:hover h3,.lead:hover h1,.mini:hover h3{color:var(--redt)}
+@media(max-width:860px){.secs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap secs" id="secs"></div>
+
+<style>
+#shorts{background:var(--red);color:#fff;padding-block:34px}
+#shorts h2{font-size:26px;margin-bottom:6px}
+#shorts .sub{margin:0 0 18px;opacity:.9}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.short{flex:0 0 190px;scroll-snap-align:start}
+.short .v{aspect-ratio:9/16;border-radius:8px;overflow:hidden;position:relative;background:#2a1411}
+.short .v svg{width:100%;height:100%;display:block}
+.short h3{font-size:17px;margin-top:10px}
+.sbar{display:flex;gap:8px;margin-top:12px}
+.sbar button{min-width:44px;min-height:44px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<section id="shorts">
+  <div class="wrap">
+    <h2 data-t="shT">Ask Clio: Shorts</h2>
+    <p class="sub" data-t="shS">One question, one minute, straight from the sources.</p>
+    <div class="reel" id="reel"></div>
+    <div class="sbar"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+    <p class="rt" style="color:#f3c9c2;margin:10px 0 0" data-t="shN">Sample covers: replace with your exported Shorts.</p>
+  </div>
+</section>
+
+<style>
+#facts{padding-block:40px}
+#facts h2{font-size:26px;padding-bottom:8px;border-bottom:3px solid var(--red);margin-bottom:18px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fc{border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;background:var(--panel)}
+.fc h3{font-size:19px}
+.fc p{margin:0;color:var(--soft);font-size:16px}
+.vd{justify-self:start;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;color:#fff}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="facts" class="wrap">
+  <h2 data-t="fcT">Fact checks: legends and real history</h2>
+  <div class="fg" id="fg"></div>
+</section>
+
+<style>
+#clio{background:var(--panel);padding-block:40px}
+#clio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+#clio h2{font-size:28px;margin-bottom:10px}
+pre{background:#191312;color:#ead9c6;border-radius:6px;padding:14px;font-size:14px;overflow-x:auto;margin:12px 0 10px}
+.ghost{background:none;border:2px solid var(--ink);color:var(--ink)}
+#news{background:#1d1412;color:#f1e9e2;padding-block:36px}
+#news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+#news h2{font-size:28px}
+#news p{margin:6px 0 0;color:#cdbdb2}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form input{flex:1 1 220px;min-height:48px;padding:0 14px;font-size:16px;border-radius:4px;border:0;font-family:inherit}
+#msg{margin:10px 0 0;min-height:1.5em;color:#f0c98a}
+footer{padding-block:26px;font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){#clio .wrap,#news .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="clio">
+  <div class="wrap">
+    <div class="thumb" style="aspect-ratio:4/3" id="clioArt"></div>
+    <div>
+      <h2 data-t="clT">Ask Clio anything about Rome</h2>
+      <p style="margin:0;color:var(--soft)" data-t="clP">Clio answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess.</p>
+      <pre id="embed">&lt;lemon-slice-widget agent-id="agent_5462ee7902937e79"&gt;&lt;/lemon-slice-widget&gt;
+&lt;script type="module" src="https://unpkg.com/@lemonsliceai/lemon-slice-widget"&gt;&lt;/script&gt;</pre>
+      <button class="btn ghost" id="copy" type="button" data-t="copy">Copy embed code</button>
+      <p class="rt" data-t="clN">The live video call runs on your own domain; this preview blocks the microphone.</p>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div><h2 data-t="nwT">Letters from Rome</h2><p data-t="nwP">One letter a month: a forgotten story from the sources, a fact check and a new Clio short.</p></div>
+    <div>
+      <form id="nf" novalidate>
+        <label for="email" style="position:absolute;left:-9999px" data-t="nwL">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <button class="btn" type="submit" data-t="nwB">Subscribe</button>
+      </form>
+      <p id="msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#art{display:none;padding-block:28px 48px}
+#art.on{display:block}
+#art .in{max-width:760px;margin-inline:auto}
+#art h1{font-size:clamp(30px,4vw,44px);margin:10px 0 12px}
+#art .thumb{aspect-ratio:16/8;margin:18px 0 22px}
+#art .body p{margin:0 0 16px;font-size:18px}
+#art .src{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+#art .back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:var(--redt)}
+.stub{background:var(--panel);border-radius:6px;padding:16px;color:var(--soft)}
+</style>
+<article id="art" class="wrap" aria-live="polite"></article>
+
+<footer><div class="wrap"><span>© 2026 ALMOST · Cristiano</span><span data-t="ft">Thumbnails are placeholders for your scene images.</span></div></footer>
+
+<script>
+{
+const UI={
+en:{tag:"History of Imperial Rome",cats:{women:"Women of Rome",power:"Emperors & power",places:"Places",life:"Daily life"},nShorts:"Shorts",nFacts:"Fact checks",nClio:"Ask Clio",nBooks:"The books",min:"min read",back:"← Back to the magazine",stub:"Full article in preparation.",src:"Sources",copied:"Copied",ok:"Thank you! On the finished site this connects to your newsletter service; in this preview no email is sent.",bad:"Please enter a valid email address.",v:{legend:"Legend",unc:"Uncertain",unp:"Unproven"}},
+it:{tag:"Storia della Roma imperiale",cats:{women:"Donne di Roma",power:"Imperatori e potere",places:"Luoghi",life:"Vita quotidiana"},nShorts:"Shorts",nFacts:"Verifiche",nClio:"Chiedi a Clio",nBooks:"I libri",min:"min di lettura",back:"← Torna alla rivista",stub:"Articolo completo in preparazione.",src:"Fonti",copied:"Copiato",ok:"Grazie! Nel sito definitivo il modulo sarà collegato al tuo servizio di newsletter; in questa anteprima non viene inviata nessuna email.",bad:"Inserisci un indirizzo email valido.",v:{legend:"Leggenda",unc:"Incerto",unp:"Non provato"},
+ p1h:"ALMOST · Libro I: A New Name",p1p:"31 d.C. Una schiava segretaria trascrive una lettera che può rovesciare l'uomo più potente di Roma. Gratis con Kindle Unlimited.",buy:"Leggi su Kindle",shT:"Chiedi a Clio: gli Shorts",shS:"Una domanda, un minuto, direttamente dalle fonti.",shN:"Copertine di esempio: sostituiscile con i tuoi Shorts.",fcT:"Verifiche: leggende e storia vera",clT:"Chiedi a Clio tutto su Roma",clP:"Clio risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore.",copy:"Copia il codice",clN:"La videochiamata dal vivo funziona sul tuo dominio; questa anteprima blocca il microfono.",nwT:"Lettere da Roma",nwP:"Una lettera al mese: una storia dimenticata dalle fonti, una verifica e un nuovo short di Clio.",nwL:"Indirizzo email",nwB:"Iscriviti",ft:"Le miniature sono segnaposto per le tue immagini."},
+de:{tag:"Geschichte des kaiserlichen Rom",cats:{women:"Frauen Roms",power:"Kaiser & Macht",places:"Orte",life:"Alltag"},nShorts:"Shorts",nFacts:"Faktenchecks",nClio:"Frag Clio",nBooks:"Die Bücher",min:"Min. Lesezeit",back:"← Zurück zum Magazin",stub:"Vollständiger Artikel in Vorbereitung.",src:"Quellen",copied:"Kopiert",ok:"Danke! Auf der fertigen Website wird das Formular mit deinem Newsletter-Dienst verbunden; in dieser Vorschau wird keine E-Mail gesendet.",bad:"Bitte gib eine gültige E-Mail-Adresse ein.",v:{legend:"Legende",unc:"Unsicher",unp:"Unbewiesen"},
+ p1h:"ALMOST · Buch I: A New Name",p1p:"31 n. Chr. Eine Sklavin und Sekretärin schreibt einen Brief nieder, der den mächtigsten Mann Roms stürzen kann. Kostenlos mit Kindle Unlimited.",buy:"Auf Kindle lesen",shT:"Frag Clio: Shorts",shS:"Eine Frage, eine Minute, direkt aus den Quellen.",shN:"Beispielcover: Ersetze sie durch deine Shorts.",fcT:"Faktenchecks: Legenden und echte Geschichte",clT:"Frag Clio alles über Rom",clP:"Clio antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist.",copy:"Code kopieren",clN:"Der Live-Videoanruf läuft auf deiner eigenen Domain; diese Vorschau blockiert das Mikrofon.",nwT:"Briefe aus Rom",nwP:"Ein Brief im Monat: eine vergessene Geschichte aus den Quellen, ein Faktencheck und ein neues Clio-Short.",nwL:"E-Mail-Adresse",nwB:"Abonnieren",ft:"Die Vorschaubilder sind Platzhalter für deine Szenenbilder."}};
+
+/* articles: id, category, motif, minutes, {en,it,de:[title, excerpt]} */
+const A=[
+["wife","women","rings",4,{en:["Almost a wife: why Vespasian couldn't marry Caenis","Augustus's laws barred senators from marrying freedwomen, so an emperor lived with his companion in a union without a name."],it:["Quasi una moglie: perché Vespasiano non poteva sposare Caenis","Le leggi di Augusto vietavano ai senatori di sposare le liberte: un imperatore visse con la sua compagna in un'unione senza nome."],de:["Fast eine Ehefrau: Warum Vespasian Caenis nicht heiraten durfte","Die Gesetze des Augustus verboten Senatoren die Ehe mit Freigelassenen. Ein Kaiser lebte mit seiner Gefährtin in einer Verbindung ohne Namen."]}],
+["antonia","women","bust",4,{en:["Antonia Minor, the mother who refused a title","She declined the title Augusta in her lifetime; her son Claudius gave it to her after her death."],it:["Antonia Minore, la madre che rifiutò un titolo","Rifiutò il titolo di Augusta in vita; il figlio Claudio glielo conferì dopo la morte."],de:["Antonia Minor, die Mutter, die einen Titel ablehnte","Zu Lebzeiten lehnte sie den Titel Augusta ab; ihr Sohn Claudius verlieh ihn ihr nach ihrem Tod."]}],
+["livilla","women","cup",5,{en:["Livilla and Sejanus: a poisoning revealed","Eight years after Drusus died, the prefect's former wife accused Livilla of poisoning him with Sejanus's help."],it:["Livilla e Seiano: un avvelenamento svelato","Otto anni dopo la morte di Druso, l'ex moglie del prefetto accusò Livilla di averlo avvelenato con l'aiuto di Seiano."],de:["Livilla und Sejan: eine aufgedeckte Vergiftung","Acht Jahre nach dem Tod des Drusus beschuldigte die frühere Frau des Präfekten Livilla, ihn mit Sejans Hilfe vergiftet zu haben."]}],
+["letter","women","tablet",5,{en:["The woman who forgot nothing","Antonia dictated a secret letter about Sejanus, then ordered it erased. Her secretary Caenis said it was useless: she remembered every word."],it:["La donna che non dimenticava nulla","Antonia dettò una lettera segreta su Seiano e ordinò di cancellarla. La segretaria Caenis rispose che era inutile: ricordava ogni parola."],de:["Die Frau, die nichts vergaß","Antonia diktierte einen geheimen Brief über Sejan und ließ ihn löschen. Ihre Sekretärin Caenis sagte, das sei zwecklos: Sie behielt jedes Wort."]}],
+["capri","power","cliff",5,{en:["Why Tiberius ruled the empire from a cliff","For his last decade, Rome received the emperor's will in letters from Villa Jovis on Capri."],it:["Perché Tiberio governava l'impero da una scogliera","Nell'ultimo decennio Roma ricevette la volontà dell'imperatore per lettera, da Villa Jovis a Capri."],de:["Warum Tiberius das Reich von einer Klippe regierte","In seinem letzten Jahrzehnt erfuhr Rom den Willen des Kaisers aus Briefen von der Villa Jovis auf Capri."]}],
+["epistula","power","scroll",4,{en:["The long letter that destroyed Sejanus","A wordy letter from Capri was read in the Senate in October AD 31. By evening the most powerful man in Rome was dead."],it:["La lunga lettera che distrusse Seiano","Una lettera prolissa da Capri fu letta in Senato nell'ottobre del 31 d.C. A sera l'uomo più potente di Roma era morto."],de:["Der lange Brief, der Sejan vernichtete","Im Oktober 31 n. Chr. wurde im Senat ein langatmiger Brief aus Capri verlesen. Am Abend war der mächtigste Mann Roms tot."]}],
+["pallas","power","coins",4,{en:["Pallas: from Antonia's slave to Claudius's treasurer","The freedman who carried Antonia's letter rose to run the emperor's finances and received a praetor's honours."],it:["Pallante: da schiavo di Antonia a tesoriere di Claudio","Il liberto che portò la lettera di Antonia arrivò a gestire le finanze dell'imperatore e ricevette gli onori di pretore."],de:["Pallas: vom Sklaven Antonias zum Schatzmeister des Claudius","Der Freigelassene, der Antonias Brief überbrachte, stieg zum Verwalter der kaiserlichen Finanzen auf und erhielt die Ehren eines Prätors."]}],
+["caligula","power","bust2",4,{en:["Caligula on Capri: a young heir under watch","From AD 31 the future emperor lived at his great-uncle's side, learning to hide every feeling."],it:["Caligola a Capri: un giovane erede sorvegliato","Dal 31 d.C. il futuro imperatore visse accanto al prozio, imparando a nascondere ogni sentimento."],de:["Caligula auf Capri: ein beobachteter junger Erbe","Ab 31 n. Chr. lebte der künftige Kaiser an der Seite seines Großonkels und lernte, jedes Gefühl zu verbergen."]}],
+["castra","places","walls",3,{en:["The Castra Praetoria: Sejanus's fortress in Rome","Around AD 23 Sejanus gathered the guard into one camp. Parts of its walls still stand."],it:["I Castra Praetoria: la fortezza di Seiano a Roma","Intorno al 23 d.C. Seiano riunì la guardia in un solo accampamento. Parte delle mura è ancora in piedi."],de:["Die Castra Praetoria: Sejans Festung in Rom","Um 23 n. Chr. fasste Sejan die Garde in einem Lager zusammen. Teile der Mauern stehen noch heute."]}],
+["jovis","places","villa",3,{en:["Visiting Villa Jovis today","The ruins on Monte Tiberio still show the great cisterns and the view Tiberius watched."],it:["Visitare Villa Jovis oggi","Le rovine sul Monte Tiberio mostrano ancora le grandi cisterne e la vista che osservava Tiberio."],de:["Die Villa Jovis heute besuchen","Die Ruinen auf dem Monte Tiberio zeigen noch die großen Zisternen und den Blick, den Tiberius sah."]}],
+["alex","places","lighthouse",4,{en:["Alexandria, the granary of Rome","Every grain ship that fed Rome sailed past the Pharos, one of the wonders of the world."],it:["Alessandria, il granaio di Roma","Ogni nave granaria che sfamava Roma passava davanti al Faro, una delle meraviglie del mondo."],de:["Alexandria, die Kornkammer Roms","Jedes Getreideschiff, das Rom ernährte, fuhr am Pharos vorbei, einem der Weltwunder."]}],
+["wax","life","stylus",3,{en:["How Romans wrote: wax tablets and the stylus","Pointed end to write, flat end to erase: the notebook of Rome, and the tool of Caenis's trade."],it:["Come scrivevano i Romani: tavolette di cera e stilo","Punta per scrivere, spatola per cancellare: il quaderno di Roma e lo strumento del mestiere di Caenis."],de:["Wie die Römer schrieben: Wachstafeln und Griffel","Spitze zum Schreiben, flaches Ende zum Löschen: das Notizbuch Roms und das Werkzeug der Caenis."]}],
+["subura","life","amphora",3,{en:["Fast food in the Subura","Hot lentils, wine and gossip: what ordinary Romans ate at the street-corner thermopolium."],it:["Cibo di strada nella Subura","Lenticchie calde, vino e pettegolezzi: cosa mangiavano i Romani comuni al thermopolium all'angolo."],de:["Schnelles Essen in der Subura","Heiße Linsen, Wein und Klatsch: Was einfache Römer am Thermopolium an der Ecke aßen."]}],
+["circus","life","chariot",4,{en:["Greens, Blues, Reds and Whites","The four chariot factions of the Circus Maximus divided Rome more fiercely than politics."],it:["Verdi, Azzurri, Rossi e Bianchi","Le quattro fazioni delle corse nel Circo Massimo dividevano Roma più della politica."],de:["Grüne, Blaue, Rote und Weiße","Die vier Wagenrenn-Parteien des Circus Maximus spalteten Rom heftiger als die Politik."]}]
+];
+const B={
+letter:{en:["<p>Cassius Dio tells a strange story. Antonia, mother of Claudius, dictated a secret letter to Tiberius about Sejanus to her secretary Caenis, then ordered the tablets erased so no trace would remain. Caenis replied that it was useless, mistress: she kept everything in her memory.</p><p>Josephus tells the same episode differently. In his version Antonia gave the letter to Pallas, her most trusted servant, who carried it to Tiberius on Capri. Perhaps both are true: one woman wrote, one man rode.</p><p>Not every historian believes either story. John Nicols argued in 1975 that both versions grew in the telling, each flattering the court where it was told: Claudius's for Pallas, Vespasian's for Caenis.</p>","Cassius Dio 65.14; Josephus, Jewish Antiquities 18.181–182; J. Nicols, “Antonia and Sejanus”, Historia 24 (1975)."],
+ it:["<p>Cassio Dione racconta una storia curiosa. Antonia, madre di Claudio, dettò alla segretaria Caenis una lettera segreta a Tiberio su Seiano, poi ordinò di cancellare le tavolette perché non ne restasse traccia. Caenis rispose che era inutile, padrona: conservava tutto nella memoria.</p><p>Giuseppe Flavio racconta lo stesso episodio in modo diverso: Antonia affidò la lettera a Pallante, il servo più fidato, che la portò a Tiberio a Capri. Forse sono vere entrambe: una donna scrisse, un uomo partì.</p><p>Non tutti gli storici ci credono. Nel 1975 John Nicols sostenne che entrambe le versioni si erano ingrandite nel racconto, ciascuna per lusingare la propria corte: quella di Claudio per Pallante, quella di Vespasiano per Caenis.</p>","Cassio Dione 65.14; Giuseppe Flavio, Antichità giudaiche 18.181–182; J. Nicols, “Antonia and Sejanus”, Historia 24 (1975)."],
+ de:["<p>Cassius Dio erzählt eine seltsame Geschichte. Antonia, die Mutter des Claudius, diktierte ihrer Sekretärin Caenis einen geheimen Brief an Tiberius über Sejan und ließ die Tafeln dann löschen, damit keine Spur blieb. Caenis antwortete, das sei zwecklos, Herrin: Sie bewahre alles im Gedächtnis.</p><p>Josephus erzählt die Episode anders: Bei ihm übergab Antonia den Brief Pallas, ihrem treuesten Diener, der ihn zu Tiberius nach Capri brachte. Vielleicht stimmt beides: Eine Frau schrieb, ein Mann ritt.</p><p>Nicht alle Historiker glauben das. John Nicols vertrat 1975 die Ansicht, dass beide Versionen beim Erzählen gewachsen sind und jeweils ihrem Hof schmeichelten: Pallas dem des Claudius, Caenis dem Vespasians.</p>","Cassius Dio 65,14; Josephus, Jüdische Altertümer 18,181–182; J. Nicols, „Antonia and Sejanus“, Historia 24 (1975)."]},
+wife:{en:["<p>Suetonius writes that after his wife died, Vespasian took back Caenis, Antonia's freedwoman and secretary, and even as emperor treated her almost as a lawful wife.</p><p>Almost, because the marriage laws of Augustus barred men of senatorial rank from marrying freedwomen. So they lived in contubernium, a recognised partnership without legal marriage. Cassius Dio adds that she grew rich and powerful at court; Suetonius says nothing of that.</p>","Suetonius, Vespasian 3; Cassius Dio 65.14."],
+ it:["<p>Svetonio scrive che, morta la moglie, Vespasiano riprese con sé Caenis, liberta e segretaria di Antonia, e anche da imperatore la trattò quasi come una moglie legittima.</p><p>Quasi, perché le leggi matrimoniali di Augusto vietavano ai senatori di sposare le liberte. Vissero quindi in contubernium, un'unione riconosciuta ma senza matrimonio legale. Cassio Dione aggiunge che lei divenne ricca e potente a corte; Svetonio tace.</p>","Svetonio, Vespasiano 3; Cassio Dione 65.14."],
+ de:["<p>Sueton schreibt, Vespasian habe nach dem Tod seiner Frau Caenis, die Freigelassene und Sekretärin Antonias, wieder zu sich genommen und sie sogar als Kaiser fast wie eine rechtmäßige Ehefrau behandelt.</p><p>Fast, denn die Ehegesetze des Augustus verboten Männern senatorischen Ranges die Ehe mit Freigelassenen. So lebten sie im contubernium, einer anerkannten Verbindung ohne rechtliche Ehe. Cassius Dio fügt hinzu, sie sei am Hof reich und mächtig geworden; Sueton schweigt darüber.</p>","Sueton, Vespasian 3; Cassius Dio 65,14."]},
+capri:{en:["<p>In AD 26 Tiberius left Rome for good. From AD 27 he lived on Capri, an island reachable only by sea, in a palace on its eastern cliffs: Villa Jovis.</p><p>The villa was built around huge rainwater cisterns. Every message from Rome had to cross the bay and climb the cliff, and every senator waited for the next letter from Capri.</p>","Tacitus, Annals 4.57 and 4.67; Suetonius, Tiberius 40."],
+ it:["<p>Nel 26 d.C. Tiberio lasciò Roma per sempre. Dal 27 visse a Capri, un'isola raggiungibile solo dal mare, in un palazzo sulle scogliere orientali: Villa Jovis.</p><p>La villa era costruita attorno a enormi cisterne per l'acqua piovana. Ogni messaggio da Roma doveva attraversare il golfo e salire la scogliera, e ogni senatore aspettava la prossima lettera da Capri.</p>","Tacito, Annali 4.57 e 4.67; Svetonio, Tiberio 40."],
+ de:["<p>26 n. Chr. verließ Tiberius Rom für immer. Ab 27 lebte er auf Capri, einer nur über das Meer erreichbaren Insel, in einem Palast auf den Ostklippen: der Villa Jovis.</p><p>Die Villa war um riesige Regenwasserzisternen gebaut. Jede Nachricht aus Rom musste den Golf überqueren und die Klippe hinaufsteigen, und jeder Senator wartete auf den nächsten Brief aus Capri.</p>","Tacitus, Annalen 4,57 und 4,67; Sueton, Tiberius 40."]}
+};
+const F=[
+["pula","legend","arena",{en:["Did Vespasian build Pula's arena for Caenis?","A 19th-century local story says so. Historians, including Robert Matijašić, reject it: no ancient source links the two."],it:["Vespasiano costruì l'arena di Pola per Caenis?","Lo racconta una tradizione locale dell'Ottocento. Gli storici, tra cui Robert Matijašić, la respingono: nessuna fonte antica collega le due cose."],de:["Baute Vespasian die Arena von Pula für Caenis?","Das behauptet eine lokale Überlieferung des 19. Jahrhunderts. Historiker, darunter Robert Matijašić, lehnen sie ab: Keine antike Quelle verbindet beides."]}],
+["memory","unc","tablet",{en:["Did Caenis really memorise the letter?","Only Cassius Dio says so, writing two centuries later. Josephus gives the letter to Pallas instead."],it:["Caenis memorizzò davvero la lettera?","Lo dice solo Cassio Dione, due secoli dopo. Giuseppe Flavio affida invece la lettera a Pallante."],de:["Hat Caenis den Brief wirklich auswendig gelernt?","Das sagt nur Cassius Dio, zwei Jahrhunderte später. Josephus lässt stattdessen Pallas den Brief überbringen."]}],
+["istria","unp","lighthouse",{en:["Was Caenis born in Istria?","The only clue is Suetonius saying she once returned from Istria. It proves a journey, not a birthplace."],it:["Caenis era nata in Istria?","L'unico indizio è Svetonio, che la dice di ritorno dall'Istria. Prova un viaggio, non un luogo di nascita."],de:["Wurde Caenis in Istrien geboren?","Der einzige Hinweis ist Sueton, der sie aus Istrien zurückkehren lässt. Das belegt eine Reise, keinen Geburtsort."]}]
+];
+const S=[
+{en:"Who was Caenis?",it:"Chi era Caenis?",de:"Wer war Caenis?",m:"tablet"},
+{en:"Why Capri?",it:"Perché Capri?",de:"Warum Capri?",m:"cliff"},
+{en:"Could a freedwoman marry a senator?",it:"Una liberta poteva sposare un senatore?",de:"Durfte eine Freigelassene einen Senator heiraten?",m:"rings"},
+{en:"The fall of Sejanus in one minute",it:"La caduta di Seiano in un minuto",de:"Sejans Sturz in einer Minute",m:"scroll"},
+{en:"What did Romans eat on the street?",it:"Cosa mangiavano i Romani per strada?",de:"Was aßen Römer auf der Straße?",m:"amphora"},
+{en:"Who was Pallas?",it:"Chi era Pallante?",de:"Wer war Pallas?",m:"coins"}];
+
+/* illustrated placeholder thumbnails */
+const PAL={women:["#7a2b4a","#e9a6a0"],power:["#8e1f17","#f2b36b"],places:["#24526a","#e8c48a"],life:["#7a4b16","#f0cf86"],fact:["#3d2f52","#d9b0e0"]};
+const M={
+tablet:'<rect x="70" y="64" width="80" height="96" rx="6" fill="#7b4a26"/><rect x="80" y="74" width="60" height="76" fill="#2b2018"/><rect x="152" y="64" width="80" height="96" rx="6" fill="#7b4a26"/><rect x="162" y="74" width="60" height="76" fill="#2b2018"/><path d="M88 92h40M88 106h46M88 120h30M170 92h44M170 106h32" stroke="#c9ad8a" stroke-width="3"/><path d="M120 176l130-90" stroke="#c99a45" stroke-width="7" stroke-linecap="round"/>',
+rings:'<circle cx="130" cy="110" r="36" fill="none" stroke="#e7c06a" stroke-width="12"/><circle cx="182" cy="110" r="36" fill="none" stroke="#e7c06a" stroke-width="12"/><circle cx="130" cy="74" r="8" fill="#b3263b"/>',
+bust:'<path d="M110 190c0-46 22-66 50-66s50 20 50 66z" fill="#d9d2c8"/><ellipse cx="160" cy="92" rx="30" ry="36" fill="#e8e1d6"/><path d="M130 84c4-30 56-30 60 0c-14-12-46-12-60 0z" fill="#bdb3a6"/><rect x="124" y="190" width="72" height="12" fill="#c8bfb3"/>',
+bust2:'<path d="M110 190c0-44 22-62 50-62s50 18 50 62z" fill="#cfc4b2"/><ellipse cx="160" cy="96" rx="27" ry="34" fill="#e2d8c8"/><path d="M134 80c6-22 46-22 52 0z" fill="#a89a86"/><path d="M98 60l124 0" stroke="#e7c06a" stroke-width="4" stroke-dasharray="10 8"/>',
+cup:'<path d="M120 80h80c0 40-18 60-40 62c-22-2-40-22-40-62z" fill="#d8b25c"/><rect x="154" y="142" width="12" height="30" fill="#c79f48"/><ellipse cx="160" cy="176" rx="30" ry="7" fill="#c79f48"/><ellipse cx="160" cy="82" rx="40" ry="8" fill="#6b1a2a"/>',
+cliff:'<path d="M0 200V120c40-6 60-46 100-48h40l60 40c40 30 80 40 120 44v44z" fill="rgba(0,0,0,.35)"/><rect x="104" y="58" width="40" height="16" fill="rgba(0,0,0,.45)"/><path d="M0 170h320v30H0z" fill="rgba(0,0,0,.25)"/>',
+scroll:'<rect x="96" y="70" width="128" height="90" fill="#efe1c4"/><rect x="86" y="60" width="16" height="110" rx="8" fill="#9c6a35"/><rect x="218" y="60" width="16" height="110" rx="8" fill="#9c6a35"/><path d="M112 90h92M112 104h80M112 118h92M112 132h70" stroke="#6b4b2a" stroke-width="3"/><circle cx="196" cy="150" r="10" fill="#a3241a"/>',
+coins:'<ellipse cx="130" cy="150" rx="40" ry="12" fill="#b98d3a"/><rect x="90" y="120" width="80" height="30" fill="#c99d46"/><ellipse cx="130" cy="120" rx="40" ry="12" fill="#e2bc63"/><circle cx="200" cy="110" r="30" fill="#e2bc63" stroke="#b98d3a" stroke-width="5"/><path d="M190 104c6-14 22-10 22 4s-8 18-18 16" stroke="#9a7430" stroke-width="4" fill="none"/>',
+walls:'<path d="M20 190V100h280v90z" fill="#9b4a35"/><path d="M20 100h280" stroke="#7a3828" stroke-width="10" stroke-dasharray="20 14"/><rect x="134" y="130" width="52" height="60" rx="26" fill="#2a1612"/><path d="M20 130h280M20 160h280" stroke="#86402e" stroke-width="2"/>',
+villa:'<path d="M0 200V140c60-20 100-50 160-52s110 40 160 52v60z" fill="rgba(0,0,0,.3)"/><rect x="110" y="70" width="100" height="26" fill="#efe1c4"/><path d="M114 70v-14M134 70v-14M154 70v-14M174 70v-14M194 70v-14M206 70v-14" stroke="#efe1c4" stroke-width="5"/><path d="M104 56h112" stroke="#efe1c4" stroke-width="6"/>',
+lighthouse:'<path d="M138 180l8-110h28l8 110z" fill="#efe1c4"/><rect x="144" y="56" width="32" height="16" fill="#e2d2b2"/><circle cx="160" cy="50" r="9" fill="#ffcf6b"/><path d="M0 182h320v18H0z" fill="rgba(0,0,0,.3)"/><path d="M60 160l20-26 20 26z" fill="rgba(0,0,0,.35)"/>',
+stylus:'<rect x="96" y="66" width="128" height="104" rx="6" fill="#7b4a26"/><rect x="108" y="78" width="104" height="80" fill="#2b2018"/><path d="M122 98h70M122 114h56M122 130h76" stroke="#c9ad8a" stroke-width="3"/><path d="M60 186l200-150" stroke="#d1a24c" stroke-width="8" stroke-linecap="round"/><rect x="244" y="34" width="20" height="14" rx="3" transform="rotate(-37 254 41)" fill="#b78a38"/>',
+amphora:'<path d="M160 50c-14 0-14 16-10 24c-30 14-34 60-20 90c6 12 14 22 30 32c16-10 24-20 30-32c14-30 10-76-20-90c4-8 4-24-10-24z" fill="#b5643a"/><path d="M146 76c-16-2-22 14-14 26M174 76c16-2 22 14 14 26" stroke="#8d4a27" stroke-width="6" fill="none"/>',
+chariot:'<circle cx="150" cy="160" r="26" fill="none" stroke="#2b1a12" stroke-width="7"/><path d="M150 134v52M124 160h52" stroke="#2b1a12" stroke-width="4"/><path d="M130 130h50l-8-30h-34z" fill="#a3241a"/><path d="M180 128l60-20" stroke="#2b1a12" stroke-width="5"/><path d="M236 90c20-10 40 0 48 20l-10 6c-10-14-26-16-38-10z" fill="#2b1a12"/><path d="M240 110v50M262 112v48" stroke="#2b1a12" stroke-width="6"/>',
+arena:'<ellipse cx="160" cy="130" rx="120" ry="54" fill="#d9c9a8"/><ellipse cx="160" cy="138" rx="80" ry="30" fill="#b9a27a"/><path d="M60 120v-30M90 108v-34M120 100v-36M160 98v-38M200 100v-36M230 108v-34M260 120v-30" stroke="#efe1c4" stroke-width="8"/>'
+};
+function thumb(m,p){const c=PAL[p]||PAL.power;return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${m}${p}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g${m}${p})"/>${M[m]||''}</svg>`}
+
+const $=s=>document.querySelector(s);
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+let L="en";
+const t=k=>UI[L][k]??EN[k];
+const byId=id=>A.find(a=>a[0]===id);
+function card(a,cls){const [id,c,m,mn,tx]=a,[ti,ex]=tx[L];return {id,c,m,mn,ti,ex}}
+function render(){
+ const u=UI[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v!=null)e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('#navl').innerHTML=Object.entries(u.cats).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('')+`<a href="#shorts">${u.nShorts}</a><a href="#facts">${u.nFacts}</a><a href="#clio">${u.nClio}</a>`;
+ const f=card(byId('letter'));
+ $('#lead').href='#a-letter';
+ $('#lead').innerHTML=`<span class="thumb">${thumb(f.m,f.c)}</span><p class="cat" style="margin:12px 0 0">${u.cats[f.c]}</p><h1>${f.ti}</h1><p>${f.ex}</p><p class="rt" style="margin-top:8px">${f.mn} ${u.min}</p>`;
+ $('#side').innerHTML=['capri','epistula','wife'].map(i=>{const x=card(byId(i));return `<a class="mini" href="#a-${x.id}"><span class="thumb">${thumb(x.m,x.c)}</span><span><span class="cat">${u.cats[x.c]}</span><h3>${x.ti}</h3><span class="rt">${x.mn} ${u.min}</span></span></a>`}).join('');
+ $('#secs').innerHTML=Object.keys(u.cats).map(k=>{const list=A.filter(a=>a[1]===k).map(a=>card(a));const b=list[0];return `<section class="sec" id="${k}"><h2>${u.cats[k]}</h2><a class="big" href="#a-${b.id}"><span class="thumb">${thumb(b.m,b.c)}</span><h3>${b.ti}</h3><p>${b.ex}</p><span class="rt">${b.mn} ${u.min}</span></a><ul>${list.slice(1).map(x=>`<li><a href="#a-${x.id}">${x.ti}</a></li>`).join('')}</ul></section>`}).join('');
+ $('#reel').innerHTML=S.map(s=>`<div class="short"><div class="v">${thumb(s.m,'women')}<svg viewBox="0 0 160 284" style="position:absolute;inset:0" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/><path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>${s[L]}</h3></div>`).join('');
+ $('#fg').innerHTML=F.map(([id,v,m,tx])=>{const col=v==='legend'?'#a3241a':v==='unc'?'#9a6a12':'#4a3d6a';return `<div class="fc"><span class="thumb">${thumb(m,'fact')}</span><span class="vd" style="background:${col}">${u.v[v]}</span><h3>${tx[L][0]}</h3><p>${tx[L][1]}</p></div>`}).join('');
+ $('#clioArt').innerHTML=thumb('tablet','women');
+ route();
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('a-')&&byId(h.slice(2))){
+  const x=card(byId(h.slice(2))),u=UI[L],b=B[x.id]?.[L];
+  $('#home').style.display='none';$('#art').classList.add('on');
+  $('#art').innerHTML=`<div class="in"><a class="back" href="#home">${u.back}</a><p class="cat" style="margin:16px 0 0">${u.cats[x.c]} · <span class="rt">${x.mn} ${u.min}</span></p><h1>${x.ti}</h1><p style="font-size:20px;color:var(--soft);margin:0">${x.ex}</p><span class="thumb">${thumb(x.m,x.c)}</span><div class="body">${b?b[0]:`<p class="stub">${u.stub}</p>`}</div>${b?`<p class="src"><b>${u.src}:</b> ${b[1]}</p>`:''}</div>`;
+  scrollTo(0,0);
+ }else{$('#art').classList.remove('on');$('#home').style.display='';}
+}
+addEventListener('hashchange',route);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('almostLang',L)}catch(e){}render()}));
+try{const s=localStorage.getItem('almostLang');if(UI[s])L=s}catch(e){}
+render();
+const reel=$('#reel');
+$('#prev').addEventListener('click',()=>reel.scrollBy({left:-210,behavior:'smooth'}));
+$('#next').addEventListener('click',()=>reel.scrollBy({left:210,behavior:'smooth'}));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')reel.scrollBy({left:210});if(e.key==='ArrowLeft')reel.scrollBy({left:-210})});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#embed').textContent);$('#copy').textContent=t('copied')}catch(e){}});
+$('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#email').value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);$('#msg').textContent=ok?t('ok'):t('bad');if(ok)$('#nf').reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
