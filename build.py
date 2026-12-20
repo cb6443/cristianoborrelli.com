@@ -23,8 +23,17 @@ OG_LOCALE = {"en": "en_US", "it": "it_IT", "de": "de_DE"}
 e = lambda s: html.escape(str(s), quote=True)
 
 
+# Texts used if content/site.json doesn't define them (yet)
+DEFAULT_UI = {
+    "bannerAlt": {"en": "Cristiano Borrelli, ALMOST: Antonia Caenis narrates the rise of Vespasian",
+                  "it": "Cristiano Borrelli, QUASI: Antonia Caenis narra l'ascesa di Vespasiano",
+                  "de": "Cristiano Borrelli, ALMOST: Antonia Caenis erzählt vom Aufstieg Vespasians"},
+}
+
+
 def ui(lang, key):
-    return SITE["ui"][lang].get(key) or SITE["ui"]["en"].get(key, "")
+    return (SITE["ui"][lang].get(key) or DEFAULT_UI.get(key, {}).get(lang)
+            or SITE["ui"]["en"].get(key, ""))
 
 
 # ---------- URLs ----------
@@ -80,7 +89,7 @@ def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, no
         alt += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alternates["en"]}">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex, follow">' if noindex else ""
-    image = image or find_image("", "og-default")
+    image = image or find_image("", f"og-{lang}") or find_image("", "og-default")
     og_img = (f'<meta property="og:image" content="{DOMAIN}{image}">'
               f'<meta name="twitter:card" content="summary_large_image">') if image else ""
     return f"""<!DOCTYPE html>
@@ -200,7 +209,11 @@ def home(lang):
           "inLanguage": lang, "author": {"@type": "Person", "name": SITE["author"]}}
     page = head(lang, ui(lang, "homeTitle"), ui(lang, "homeDesc"), home_path(lang), alts, jsonld=ld)
     page += header(lang, alts)
+    ban = find_image("", f"banner-{lang}") or find_image("", "banner-en")
+    banner = (f'<section class="banner"><img src="{ban}" alt="{e(ui(lang, "bannerAlt"))}" width="2400" height="652" '
+              f'fetchpriority="high"></section>') if ban else ""
     page += f"""<main>
+{banner}
 <section class="wrap feat" aria-label="Featured">{lead}<div class="stack3">{side}</div></section>
 {promo(lang)}
 <div class="wrap secs">{secs}</div>

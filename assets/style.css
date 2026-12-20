@@ -29,6 +29,10 @@ header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
 .nav a{flex:none;padding:11px 0;font-weight:600;font-size:15px}
 .nav a:hover{text-decoration:underline}
 
+/* banner */
+.banner{background:#f3ead9;border-bottom:1px solid var(--line)}
+.banner img{display:block;width:100%;max-width:1600px;height:auto;margin-inline:auto}
+
 /* featured */
 .feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-block:28px 36px}
 .lead .thumb{aspect-ratio:16/9;margin-bottom:12px}
