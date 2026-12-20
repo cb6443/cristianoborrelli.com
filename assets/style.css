@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#191312,#f1e9e2);--soft:light-dark(#615550,#bdaea4);--red:#8e1f17;--redt:light-dark(#8e1f17,#ef8f82);--gold:#d9a441;--line:light-dark(#e7dfd9,#352a26);--panel:light-dark(#f7f2ee,#1d1716)}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#191312;--soft:#615550;--redt:#8e1f17;--line:#e7dfd9;--panel:#f7f2ee}}
+:root{color-scheme:light dark;--bg:light-dark(#f8f1e0,#141010);--ink:light-dark(#191312,#f1e9e2);--soft:light-dark(#615550,#bdaea4);--red:#8e1f17;--redt:light-dark(#8e1f17,#ef8f82);--gold:#d9a441;--line:light-dark(#e2d6bf,#352a26);--panel:light-dark(#efe6d1,#1d1716)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f8f1e0;--ink:#191312;--soft:#615550;--redt:#8e1f17;--line:#e2d6bf;--panel:#efe6d1}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -29,9 +29,10 @@ header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
 .nav a{flex:none;padding:11px 0;font-weight:600;font-size:15px}
 .nav a:hover{text-decoration:underline}
 
-/* banner */
-.banner{background:#f3ead9;border-bottom:1px solid var(--line)}
-.banner img{display:block;width:100%;max-width:1600px;height:auto;margin-inline:auto}
+/* banner: aligned with the menu (starts ~1 cm further left) and ends under the language buttons */
+.banner{padding-top:24px}
+.banner img{display:block;width:calc(100% + 38px);max-width:none;height:auto;margin-left:-38px;border-radius:4px}
+@media(max-width:1320px){.banner img{width:100%;margin-left:0}}
 
 /* featured */
 .feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-block:28px 36px}
@@ -116,3 +117,6 @@ img.bk{height:auto;object-fit:cover;aspect-ratio:auto}
 
 footer{padding-block:26px;font-size:15px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+
+/* let light picture backgrounds (Clio) blend into the parchment page */
+@media (prefers-color-scheme:light){.clioart img{mix-blend-mode:multiply}}

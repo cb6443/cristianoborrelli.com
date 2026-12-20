@@ -213,7 +213,7 @@ def home(lang):
     page = head(lang, ui(lang, "homeTitle"), ui(lang, "homeDesc"), home_path(lang), alts, jsonld=ld)
     page += header(lang, alts)
     ban = find_image("", f"banner-{lang}") or find_image("", "banner-en")
-    banner = (f'<section class="banner"><img src="{ban}" alt="{e(ui(lang, "bannerAlt"))}" width="2400" height="652" '
+    banner = (f'<section class="banner wrap"><img src="{ban}" alt="{e(ui(lang, "bannerAlt"))}" width="2400" height="652" '
               f'fetchpriority="high"></section>') if ban else ""
     page += f"""<main>
 {banner}
