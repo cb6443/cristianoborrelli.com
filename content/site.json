@@ -1,7 +1,6 @@
 {
  "domain": "https://cristianoborrelli.com",
  "author": "Cristiano Borrelli",
- "amazon_url": "https://www.amazon.com/s?k=ALMOST+A+New+Name",
  "featured": "letter",
  "side": [
   "capri",
@@ -13,7 +12,7 @@
    "tag": "History of Imperial Rome",
    "p1h": "ALMOST · Book I: A New Name",
    "p1p": "AD 31. A slave secretary takes down a letter that could topple the most powerful man in Rome. Free with Kindle Unlimited.",
-   "buy": "Read on Kindle",
+   "buy": "Kindle",
    "shT": "Ask Clio: Shorts",
    "shS": "One question, one minute, straight from the sources.",
    "fcT": "Fact checks: legends and real history",
@@ -49,7 +48,8 @@
    "home": "Magazine",
    "author": "Cristiano Borrelli",
    "stub": "Full article in preparation.",
-   "footSrc": "Historical notes cite Suetonius, Tacitus, Cassius Dio and Josephus."
+   "footSrc": "Historical notes cite Suetonius, Tacitus, Cassius Dio and Josephus.",
+   "buyPb": "Paperback"
   },
   "it": {
    "tag": "Storia della Roma imperiale",
@@ -73,7 +73,7 @@
    },
    "p1h": "ALMOST · Libro I: A New Name",
    "p1p": "31 d.C. Una schiava segretaria trascrive una lettera che può rovesciare l'uomo più potente di Roma. Gratis con Kindle Unlimited.",
-   "buy": "Leggi su Kindle",
+   "buy": "Kindle",
    "shT": "Chiedi a Clio: gli Shorts",
    "shS": "Una domanda, un minuto, direttamente dalle fonti.",
    "fcT": "Verifiche: leggende e storia vera",
@@ -91,7 +91,8 @@
    "home": "Rivista",
    "author": "Cristiano Borrelli",
    "stub": "Articolo completo in preparazione.",
-   "footSrc": "Le note storiche citano Svetonio, Tacito, Cassio Dione e Giuseppe Flavio."
+   "footSrc": "Le note storiche citano Svetonio, Tacito, Cassio Dione e Giuseppe Flavio.",
+   "buyPb": "Copertina flessibile"
   },
   "de": {
    "tag": "Geschichte des kaiserlichen Rom",
@@ -114,8 +115,8 @@
     "unp": "Unbewiesen"
    },
    "p1h": "ALMOST · Buch I: A New Name",
-   "p1p": "31 n. Chr. Eine Sklavin und Sekretärin schreibt einen Brief nieder, der den mächtigsten Mann Roms stürzen kann. Kostenlos mit Kindle Unlimited.",
-   "buy": "Auf Kindle lesen",
+   "p1p": "31 n. Chr. Eine Sklavin und Sekretärin schreibt einen Brief nieder, der den mächtigsten Mann Roms stürzen kann. Die deutsche Übersetzung erscheint demnächst; die englische Ausgabe ist schon erhältlich.",
+   "buy": "Kindle (englische Ausgabe)",
    "shT": "Frag Clio: Shorts",
    "shS": "Eine Frage, eine Minute, direkt aus den Quellen.",
    "fcT": "Faktenchecks: Legenden und echte Geschichte",
@@ -133,7 +134,8 @@
    "home": "Magazin",
    "author": "Cristiano Borrelli",
    "stub": "Vollständiger Artikel in Vorbereitung.",
-   "footSrc": "Die historischen Notizen zitieren Sueton, Tacitus, Cassius Dio und Josephus."
+   "footSrc": "Die historischen Notizen zitieren Sueton, Tacitus, Cassius Dio und Josephus.",
+   "buyPb": "Taschenbuch (englische Ausgabe)"
   }
  },
  "palette": {
@@ -157,5 +159,19 @@
    "#3d2f52",
    "#d9b0e0"
   ]
+ },
+ "book_links": {
+  "en": {
+   "kindle": "https://www.amazon.de/-/en/CRISTIANO-BORRELLI-ebook/dp/B0H971D7WW",
+   "paperback": "https://www.amazon.de/-/en/ALMOST-NAME-ANTONIA-CAENIS-VESPASIAN/dp/B0HBT2BQ31"
+  },
+  "it": {
+   "kindle": "https://www.amazon.de/-/en/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE-ebook/dp/B0HGBZ32CV",
+   "paperback": "https://www.amazon.de/-/en/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE/dp/B0HGDS5XW5"
+  },
+  "de": {
+   "kindle": "",
+   "paperback": ""
+  }
  }
 }
