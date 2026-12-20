@@ -45,8 +45,10 @@ header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
 .bk{width:74px;aspect-ratio:2/3;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 11px Cinzel,serif;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .promo h2{font-size:22px}
 .promo p{margin:4px 0 0;color:#cdbdb2}
+.buy{display:flex;gap:10px;flex-wrap:wrap}
+.btn.alt{background:none;color:#f1e9e2;border:2px solid #f1e9e2}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;background:var(--gold);color:#191312;white-space:nowrap}
-@media(max-width:700px){.promo .wrap{grid-template-columns:auto minmax(0,1fr)}.promo .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:700px){.promo .wrap{grid-template-columns:auto minmax(0,1fr)}.promo .buy{grid-column:1/-1}}
 
 /* category sections */
 .secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px;padding-block:40px}

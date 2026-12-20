@@ -103,12 +103,23 @@ def header(lang, alternates):
 </header>"""
 
 
+def book_links(lang):
+    """Links for this language; empty fields fall back to English."""
+    links = SITE.get("book_links", {})
+    own, en = links.get(lang, {}), links.get("en", {})
+    return {k: (own.get(k) or en.get(k) or "") for k in ("kindle", "paperback")}
+
+
 def promo(lang):
+    bl = book_links(lang)
+    buttons = "".join(
+        f'<a class="btn{" alt" if k == "paperback" else ""}" href="{e(bl[k])}" rel="noopener">{e(ui(lang, label))}</a>'
+        for k, label in (("kindle", "buy"), ("paperback", "buyPb")) if bl[k].startswith("http"))
     return f"""<section class="promo" aria-label="Book">
   <div class="wrap">
     <div class="bk">ALMOST</div>
     <div><h2>{e(ui(lang, "p1h"))}</h2><p>{e(ui(lang, "p1p"))}</p></div>
-    <a class="btn" href="{e(SITE['amazon_url'])}" rel="noopener">{e(ui(lang, "buy"))}</a>
+    <div class="buy">{buttons}</div>
   </div>
 </section>"""
 
@@ -254,18 +265,22 @@ def write(path, text):
 
 
 def main():
-    # remove previously generated language folders so deleted articles disappear
+    # Build everything in memory first: if anything fails, no file is touched.
+    pages = {}
+    for l in LANGS:
+        pages[home_path(l)] = home(l)
+        for a in ARTS:
+            pages[art_path(a, l)] = article(a, l)
+    pages["/404.html"] = not_found()
+    pages["/sitemap.xml"] = sitemap()
+    # Only now remove old language folders (so deleted articles disappear) and write.
     for l in LANGS:
         d = ROOT / l
         if d.is_dir():
             shutil.rmtree(d)
-    n = 0
-    for l in LANGS:
-        write(home_path(l), home(l)); n += 1
-        for a in ARTS:
-            write(art_path(a, l), article(a, l)); n += 1
-    write("/404.html", not_found())
-    write("/sitemap.xml", sitemap())
+    for path, text in pages.items():
+        write(path, text)
+    n = len(pages) - 2
     indexed = sum(1 for a in ARTS for l in LANGS if has_body(a, l)) + len(LANGS)
     print(f"Built {n} pages ({indexed} in the sitemap, the rest marked noindex until their text is written).")
 
