@@ -41,7 +41,24 @@ def has_body(a, lang):
 
 
 # ---------- pictures ----------
-def thumb(motif, pal, uid):
+IMG = ROOT / "assets" / "img"
+EXTS = (".webp", ".jpg", ".jpeg", ".png")
+
+
+def find_image(folder, name):
+    """Return the site path of assets/img/<folder>/<name>.<ext>, or None if there is no such picture."""
+    for ext in EXTS:
+        p = IMG / folder / f"{name}{ext}"
+        if p.is_file():
+            return "/" + p.relative_to(ROOT).as_posix()
+    return None
+
+
+def thumb(motif, pal, uid, img=None, alt="", eager=False):
+    """A real picture if one exists, otherwise the drawn placeholder."""
+    if img:
+        load = "eager" if eager else "lazy"
+        return f'<img src="{img}" alt="{e(alt)}" loading="{load}" decoding="async">'
     c = PAL.get(pal, PAL["power"])
     gid = f"g{uid}"
     return (f'<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
@@ -50,14 +67,22 @@ def thumb(motif, pal, uid):
             f'<rect width="320" height="200" fill="url(#{gid})"/>{MOTIFS.get(motif, "")}</svg>')
 
 
+def art_img(a, lang, uid, eager=False):
+    alt = a[lang].get("image_alt") or a[lang]["title"]
+    return thumb(a["motif"], a["category"], uid, find_image("articles", a["id"]), alt, eager)
+
+
 # ---------- shared parts ----------
-def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, noindex=False):
+def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, noindex=False, image=None):
     url = DOMAIN + path
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alternates.items())
     if "en" in alternates:
         alt += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alternates["en"]}">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex, follow">' if noindex else ""
+    image = image or find_image("", "og-default")
+    og_img = (f'<meta property="og:image" content="{DOMAIN}{image}">'
+              f'<meta name="twitter:card" content="summary_large_image">') if image else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -74,6 +99,7 @@ def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, no
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="ALMOST">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
+{og_img}
 <meta name="author" content="{e(SITE['author'])}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,11 +169,11 @@ def home(lang):
     alts = {l: home_path(l) for l in LANGS}
     by_id = {a["id"]: a for a in ARTS}
     f = by_id[SITE["featured"]]
-    lead = (f'<a class="lead" href="{art_path(f, lang)}"><span class="thumb">{thumb(f["motif"], f["category"], "lead")}</span>'
+    lead = (f'<a class="lead" href="{art_path(f, lang)}"><span class="thumb">{art_img(f, lang, "lead", eager=True)}</span>'
             f'<p class="cat">{e(cats[f["category"]])}</p><h1>{e(f[lang]["title"])}</h1><p>{e(f[lang]["excerpt"])}</p>'
             f'<p class="rt">{meta_line(f, lang)}</p></a>')
     side = "".join(
-        f'<a class="mini" href="{art_path(x, lang)}"><span class="thumb">{thumb(x["motif"], x["category"], "s" + x["id"])}</span>'
+        f'<a class="mini" href="{art_path(x, lang)}"><span class="thumb">{art_img(x, lang, "s" + x["id"])}</span>'
         f'<span><span class="cat">{e(cats[x["category"]])}</span><h3>{e(x[lang]["title"])}</h3>'
         f'<span class="rt">{meta_line(x, lang)}</span></span></a>' for x in (by_id[i] for i in SITE["side"]))
     secs = ""
@@ -158,16 +184,16 @@ def home(lang):
         b = items[0]
         rest = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in items[1:])
         secs += (f'<section class="sec" id="{k}"><h2>{e(name)}</h2><a class="big" href="{art_path(b, lang)}">'
-                 f'<span class="thumb">{thumb(b["motif"], b["category"], "c" + b["id"])}</span>'
+                 f'<span class="thumb">{art_img(b, lang, "c" + b["id"])}</span>'
                  f'<h3>{e(b[lang]["title"])}</h3><p>{e(b[lang]["excerpt"])}</p><span class="rt">{meta_line(b, lang)}</span></a>'
                  f'<ul>{rest}</ul></section>')
     reel = "".join(
-        f'<div class="short"><div class="v">{thumb(s["motif"], "women", f"r{i}")}'
+        f'<div class="short"><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
         f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
         f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3></div>' for i, s in enumerate(SHORTS))
     vcol = {"legend": "#a3241a", "unc": "#9a6a12", "unp": "#4a3d6a"}
     facts = "".join(
-        f'<div class="fc"><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"])}</span>'
+        f'<div class="fc"><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"], find_image("facts", x["id"]), x[lang]["title"])}</span>'
         f'<span class="vd" style="background:{vcol.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
         f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p></div>' for x in FACTS)
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "ALMOST", "url": DOMAIN + home_path(lang),
@@ -186,7 +212,7 @@ def home(lang):
 </div></section>
 <section id="facts" class="wrap"><h2>{e(ui(lang, "fcT"))}</h2><div class="fg">{facts}</div></section>
 <section id="clio"><div class="wrap">
-  <div class="thumb clioart">{thumb("tablet", "women", "clio")}</div>
+  <div class="thumb clioart">{thumb("tablet", "women", "clio", find_image("", "clio"), "Clio")}</div>
   <div><h2>{e(ui(lang, "clT"))}</h2><p>{e(ui(lang, "clP"))}</p></div>
 </div></section>
 <section id="news"><div class="wrap"><div><h2>{e(ui(lang, "nwT"))}</h2><p>{e(ui(lang, "nwP"))}</p></div></div></section>
@@ -210,7 +236,8 @@ def article(a, lang):
     src = f'<p class="src"><b>{e(ui(lang, "src"))}:</b> {e(t["sources"])}</p>' if full and t.get("sources") else ""
     rel = [x for x in ARTS if x["category"] == a["category"] and x["id"] != a["id"]]
     related = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in rel)
-    page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full)
+    page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full,
+                image=find_image("articles", a["id"]))
     page += header(lang, alts)
     page += f"""<main class="wrap article">
 <article class="in">
@@ -218,7 +245,7 @@ def article(a, lang):
   <p class="cat"><a href="{home_path(lang)}#{a['category']}">{e(cats[a['category']])}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
   <h1>{e(t['title'])}</h1>
   <p class="standfirst">{e(t['excerpt'])}</p>
-  <div class="thumb wide">{thumb(a['motif'], a['category'], 'a')}</div>
+  <div class="thumb wide">{art_img(a, lang, 'a', eager=True)}</div>
   <div class="body">{body}</div>
   {src}
 </article>

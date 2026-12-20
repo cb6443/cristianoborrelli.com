@@ -1,0 +1,7 @@
+# GitHub Pages settings: these working files stay in the repository but are not published.
+exclude:
+  - CLAUDE.md
+  - IMAGES.md
+  - build.py
+  - content
+  - README.md

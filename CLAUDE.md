@@ -13,6 +13,9 @@ via GitHub Pages from this repository (branch `main`, root folder).
 - `python3 build.py` regenerates all HTML pages, `sitemap.xml` and `404.html`.
   Never edit the generated HTML in `en/`, `it/`, `de/` or `index.html` by hand.
 - Design: `assets/style.css`; small script: `assets/site.js`.
+- Pictures: `assets/img/` with fixed file names (see `IMAGES.md`). A missing picture
+  falls back to the drawn placeholder from `content/motifs.json`.
+- `_config.yml` keeps working files (`content/`, `build.py`, these notes) off the live site.
 - An article with an empty `body` gets a "noindex" page and is left out of the
   sitemap. Writing its body in all three languages and rebuilding makes it indexable.
 
