@@ -1,0 +1,161 @@
+{
+ "domain": "https://cristianoborrelli.com",
+ "author": "Cristiano Borrelli",
+ "amazon_url": "https://www.amazon.com/s?k=ALMOST+A+New+Name",
+ "featured": "letter",
+ "side": [
+  "capri",
+  "epistula",
+  "wife"
+ ],
+ "ui": {
+  "en": {
+   "tag": "History of Imperial Rome",
+   "p1h": "ALMOST · Book I: A New Name",
+   "p1p": "AD 31. A slave secretary takes down a letter that could topple the most powerful man in Rome. Free with Kindle Unlimited.",
+   "buy": "Read on Kindle",
+   "shT": "Ask Clio: Shorts",
+   "shS": "One question, one minute, straight from the sources.",
+   "fcT": "Fact checks: legends and real history",
+   "clT": "Ask Clio: coming soon",
+   "clP": "Clio, the series guide, will answer your questions about Rome from Suetonius, Tacitus, Cassius Dio and Josephus, and say clearly when a story is a later guess. Until then, watch the Shorts.",
+   "nwT": "Letters from Rome",
+   "nwP": "One letter a month: a forgotten story from the sources, a fact check and a new Clio short. Sign-up opens soon.",
+   "cats": {
+    "women": "Women of Rome",
+    "power": "Emperors & power",
+    "places": "Places",
+    "life": "Daily life"
+   },
+   "nShorts": "Shorts",
+   "nFacts": "Fact checks",
+   "nClio": "Ask Clio",
+   "nBooks": "The books",
+   "min": "min read",
+   "back": "← Back to the magazine",
+   "src": "Sources",
+   "v": {
+    "legend": "Legend",
+    "unc": "Uncertain",
+    "unp": "Unproven"
+   },
+   "lead": "History of Imperial Rome, from the sources",
+   "homeTitle": "ALMOST: History of Imperial Rome",
+   "homeDesc": "Stories from Imperial Rome, AD 31–75: Antonia Caenis, Tiberius, Sejanus, Vespasian and the women behind the emperors. History articles, fact checks and the ALMOST novels.",
+   "shN": "Coming soon on YouTube.",
+   "related": "More from",
+   "notfound": "Page not found",
+   "notfoundP": "This page doesn't exist. Go back to the magazine.",
+   "home": "Magazine",
+   "author": "Cristiano Borrelli",
+   "stub": "Full article in preparation.",
+   "footSrc": "Historical notes cite Suetonius, Tacitus, Cassius Dio and Josephus."
+  },
+  "it": {
+   "tag": "Storia della Roma imperiale",
+   "cats": {
+    "women": "Donne di Roma",
+    "power": "Imperatori e potere",
+    "places": "Luoghi",
+    "life": "Vita quotidiana"
+   },
+   "nShorts": "Shorts",
+   "nFacts": "Verifiche",
+   "nClio": "Chiedi a Clio",
+   "nBooks": "I libri",
+   "min": "min di lettura",
+   "back": "← Torna alla rivista",
+   "src": "Fonti",
+   "v": {
+    "legend": "Leggenda",
+    "unc": "Incerto",
+    "unp": "Non provato"
+   },
+   "p1h": "ALMOST · Libro I: A New Name",
+   "p1p": "31 d.C. Una schiava segretaria trascrive una lettera che può rovesciare l'uomo più potente di Roma. Gratis con Kindle Unlimited.",
+   "buy": "Leggi su Kindle",
+   "shT": "Chiedi a Clio: gli Shorts",
+   "shS": "Una domanda, un minuto, direttamente dalle fonti.",
+   "fcT": "Verifiche: leggende e storia vera",
+   "clT": "Chiedi a Clio: in arrivo",
+   "clP": "Clio, la guida della serie, risponderà alle tue domande su Roma da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dirà chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
+   "nwT": "Lettere da Roma",
+   "nwP": "Una lettera al mese: una storia dimenticata dalle fonti, una verifica e un nuovo short di Clio. Iscrizioni aperte a breve.",
+   "lead": "Storia della Roma imperiale, dalle fonti",
+   "homeTitle": "ALMOST: Storia della Roma imperiale",
+   "homeDesc": "Storie della Roma imperiale, 31–75 d.C.: Antonia Caenis, Tiberio, Seiano, Vespasiano e le donne dietro gli imperatori. Articoli di storia, verifiche e i romanzi ALMOST.",
+   "shN": "Presto su YouTube.",
+   "related": "Altro da",
+   "notfound": "Pagina non trovata",
+   "notfoundP": "Questa pagina non esiste. Torna alla rivista.",
+   "home": "Rivista",
+   "author": "Cristiano Borrelli",
+   "stub": "Articolo completo in preparazione.",
+   "footSrc": "Le note storiche citano Svetonio, Tacito, Cassio Dione e Giuseppe Flavio."
+  },
+  "de": {
+   "tag": "Geschichte des kaiserlichen Rom",
+   "cats": {
+    "women": "Frauen Roms",
+    "power": "Kaiser & Macht",
+    "places": "Orte",
+    "life": "Alltag"
+   },
+   "nShorts": "Shorts",
+   "nFacts": "Faktenchecks",
+   "nClio": "Frag Clio",
+   "nBooks": "Die Bücher",
+   "min": "Min. Lesezeit",
+   "back": "← Zurück zum Magazin",
+   "src": "Quellen",
+   "v": {
+    "legend": "Legende",
+    "unc": "Unsicher",
+    "unp": "Unbewiesen"
+   },
+   "p1h": "ALMOST · Buch I: A New Name",
+   "p1p": "31 n. Chr. Eine Sklavin und Sekretärin schreibt einen Brief nieder, der den mächtigsten Mann Roms stürzen kann. Kostenlos mit Kindle Unlimited.",
+   "buy": "Auf Kindle lesen",
+   "shT": "Frag Clio: Shorts",
+   "shS": "Eine Frage, eine Minute, direkt aus den Quellen.",
+   "fcT": "Faktenchecks: Legenden und echte Geschichte",
+   "clT": "Frag Clio: demnächst",
+   "clP": "Clio, die Führerin der Reihe, wird deine Fragen zu Rom aus Sueton, Tacitus, Cassius Dio und Josephus beantworten und klar sagen, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts.",
+   "nwT": "Briefe aus Rom",
+   "nwP": "Ein Brief im Monat: eine vergessene Geschichte aus den Quellen, ein Faktencheck und ein neues Clio-Short. Die Anmeldung öffnet bald.",
+   "lead": "Geschichte des kaiserlichen Rom, aus den Quellen",
+   "homeTitle": "ALMOST: Geschichte des kaiserlichen Rom",
+   "homeDesc": "Geschichten aus dem kaiserlichen Rom, 31–75 n. Chr.: Antonia Caenis, Tiberius, Sejan, Vespasian und die Frauen hinter den Kaisern. Geschichtsartikel, Faktenchecks und die ALMOST-Romane.",
+   "shN": "Demnächst auf YouTube.",
+   "related": "Mehr aus",
+   "notfound": "Seite nicht gefunden",
+   "notfoundP": "Diese Seite gibt es nicht. Zurück zum Magazin.",
+   "home": "Magazin",
+   "author": "Cristiano Borrelli",
+   "stub": "Vollständiger Artikel in Vorbereitung.",
+   "footSrc": "Die historischen Notizen zitieren Sueton, Tacitus, Cassius Dio und Josephus."
+  }
+ },
+ "palette": {
+  "women": [
+   "#7a2b4a",
+   "#e9a6a0"
+  ],
+  "power": [
+   "#8e1f17",
+   "#f2b36b"
+  ],
+  "places": [
+   "#24526a",
+   "#e8c48a"
+  ],
+  "life": [
+   "#7a4b16",
+   "#f0cf86"
+  ],
+  "fact": [
+   "#3d2f52",
+   "#d9b0e0"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "id": "pula",
+  "verdict": "legend",
+  "motif": "arena",
+  "en": {
+   "title": "Did Vespasian build Pula's arena for Caenis?",
+   "text": "A 19th-century local story says so. Historians, including Robert Matijašić, reject it: no ancient source links the two."
+  },
+  "it": {
+   "title": "Vespasiano costruì l'arena di Pola per Caenis?",
+   "text": "Lo racconta una tradizione locale dell'Ottocento. Gli storici, tra cui Robert Matijašić, la respingono: nessuna fonte antica collega le due cose."
+  },
+  "de": {
+   "title": "Baute Vespasian die Arena von Pula für Caenis?",
+   "text": "Das behauptet eine lokale Überlieferung des 19. Jahrhunderts. Historiker, darunter Robert Matijašić, lehnen sie ab: Keine antike Quelle verbindet beides."
+  }
+ },
+ {
+  "id": "memory",
+  "verdict": "unc",
+  "motif": "tablet",
+  "en": {
+   "title": "Did Caenis really memorise the letter?",
+   "text": "Only Cassius Dio says so, writing two centuries later. Josephus gives the letter to Pallas instead."
+  },
+  "it": {
+   "title": "Caenis memorizzò davvero la lettera?",
+   "text": "Lo dice solo Cassio Dione, due secoli dopo. Giuseppe Flavio affida invece la lettera a Pallante."
+  },
+  "de": {
+   "title": "Hat Caenis den Brief wirklich auswendig gelernt?",
+   "text": "Das sagt nur Cassius Dio, zwei Jahrhunderte später. Josephus lässt stattdessen Pallas den Brief überbringen."
+  }
+ },
+ {
+  "id": "istria",
+  "verdict": "unp",
+  "motif": "lighthouse",
+  "en": {
+   "title": "Was Caenis born in Istria?",
+   "text": "The only clue is Suetonius saying she once returned from Istria. It proves a journey, not a birthplace."
+  },
+  "it": {
+   "title": "Caenis era nata in Istria?",
+   "text": "L'unico indizio è Svetonio, che la dice di ritorno dall'Istria. Prova un viaggio, non un luogo di nascita."
+  },
+  "de": {
+   "title": "Wurde Caenis in Istrien geboren?",
+   "text": "Der einzige Hinweis ist Sueton, der sie aus Istrien zurückkehren lässt. Das belegt eine Reise, keinen Geburtsort."
+  }
+ }
+]
