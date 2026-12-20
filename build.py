@@ -147,12 +147,15 @@ def book_links(lang):
 
 def promo(lang):
     bl = book_links(lang)
+    cov = find_image("", f"cover-{lang}") or find_image("", "cover-en")
+    cover_html = (f'<img class="bk" src="{cov}" alt="{e(ui(lang, "p1h"))}" width="300" height="398" loading="lazy">'
+                  if cov else '<div class="bk">ALMOST</div>')
     buttons = "".join(
         f'<a class="btn{" alt" if k == "paperback" else ""}" href="{e(bl[k])}" rel="noopener">{e(ui(lang, label))}</a>'
         for k, label in (("kindle", "buy"), ("paperback", "buyPb")) if bl[k].startswith("http"))
     return f"""<section class="promo" aria-label="Book">
   <div class="wrap">
-    <div class="bk">ALMOST</div>
+    {cover_html}
     <div><h2>{e(ui(lang, "p1h"))}</h2><p>{e(ui(lang, "p1p"))}</p></div>
     <div class="buy">{buttons}</div>
   </div>

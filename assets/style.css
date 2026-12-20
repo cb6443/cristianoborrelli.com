@@ -48,7 +48,8 @@ header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
 /* book promo */
 .promo{background:#1d1412;color:#f1e9e2}
 .promo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:22px}
-.bk{width:74px;aspect-ratio:2/3;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 11px Cinzel,serif;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+img.bk{height:auto;object-fit:cover;aspect-ratio:auto}
+.bk{width:86px;aspect-ratio:2/3;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 11px Cinzel,serif;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .promo h2{font-size:22px}
 .promo p{margin:4px 0 0;color:#cdbdb2}
 .buy{display:flex;gap:10px;flex-wrap:wrap}
