@@ -16,6 +16,8 @@ ARTS = json.loads((C / "articles.json").read_text(encoding="utf-8"))
 FACTS = json.loads((C / "factchecks.json").read_text(encoding="utf-8"))
 SHORTS = json.loads((C / "shorts.json").read_text(encoding="utf-8"))
 MOTIFS = json.loads((C / "motifs.json").read_text(encoding="utf-8"))
+_cr = C / "credits.json"
+CREDITS = json.loads(_cr.read_text(encoding="utf-8")) if _cr.is_file() else {}
 PAL = SITE["palette"]
 DOMAIN = SITE["domain"].rstrip("/")
 TODAY = datetime.date.today().isoformat()
@@ -250,6 +252,9 @@ def article(a, lang):
           "publisher": {"@type": "Person", "name": SITE["author"]}}
     body = t["body"] if full else f'<p class="stub">{e(ui(lang, "stub"))}</p>'
     src = f'<p class="src"><b>{e(ui(lang, "src"))}:</b> {e(t["sources"])}</p>' if full and t.get("sources") else ""
+    c = CREDITS.get(a["id"], {})
+    ctext = c.get(lang) or c.get("en") if isinstance(c, dict) else ""
+    credit = f'<p class="credit">{e(ctext)}</p>' if ctext and find_image("articles", a["id"]) else ""
     rel = [x for x in ARTS if x["category"] == a["category"] and x["id"] != a["id"]]
     related = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in rel)
     page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full,
@@ -262,6 +267,7 @@ def article(a, lang):
   <h1>{e(t['title'])}</h1>
   <p class="standfirst">{e(t['excerpt'])}</p>
   <div class="thumb wide">{art_img(a, lang, 'a', eager=True)}</div>
+  {credit}
   <div class="body">{body}</div>
   {src}
 </article>

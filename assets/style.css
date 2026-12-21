@@ -108,6 +108,7 @@ img.bk{height:auto;object-fit:cover;aspect-ratio:auto}
 .article h1{font-size:clamp(30px,4vw,44px);margin:10px 0 12px}
 .standfirst{font-size:20px;color:var(--soft);margin:0}
 .thumb.wide{aspect-ratio:16/8;margin:18px 0 22px}
+.credit{font-size:13px;color:var(--soft);margin:-14px 0 22px;font-style:italic}
 .body p{margin:0 0 16px;font-size:18px}
 .src{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
 .back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:var(--redt)}
