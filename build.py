@@ -202,12 +202,14 @@ def cover_src(lang):
 
 def promo(lang):
     cov = cover_src(lang)
+    n = PAGES["book"][lang].get("promo_note", "")
+    note = f'<p class="note">{e(n)}</p>' if n else ""
     cover_html = (f'<img class="bk" src="{cov}" alt="{e(PAGES["book"][lang]["title"])}" width="300" height="398" loading="lazy">'
                   if cov else '<div class="bk">ALMOST</div>')
     return f"""<section class="promo" aria-label="Book">
   <div class="wrap">
     <a href="{home_path(lang)}">{cover_html}</a>
-    <div><h2>{e(PAGES["book"][lang]["title"])}</h2><p>{e(ui(lang, "p1p"))}</p></div>
+    <div><h2>{e(PAGES["book"][lang]["title"])}</h2><p>{e(PAGES["book"][lang].get("promo") or ui(lang, "p1p"))}</p>{note}</div>
     <div class="buy">{buy_buttons(lang)}</div>
   </div>
 </section>"""

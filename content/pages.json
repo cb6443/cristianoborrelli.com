@@ -1,5 +1,5 @@
 {
- "_help": "Texts for the book page (homepage) and the author page. Each paragraph is one string. The first book paragraph is shown as the hook.",
+ "_help": "Texts for the book page (homepage) and the author page. Each paragraph is one string. The first book paragraph is shown as the hook. 'promo' is the text of the red book band; 'promo_note' is a small line under it (leave empty to hide).",
  "book": {
   "en": {
    "title": "ALMOST · Book I: A New Name",
@@ -10,7 +10,9 @@
     "She has become the carrier of a secret that could destroy the second most powerful man in Rome — and she cannot un-know it.",
     "Freedom, when it comes, gives Caenis a name of her own, Antonia Caenis. It also gives her Vespasian — a tax collector's son rising toward a throne no one yet imagines is his — and a love the law will never let her claim. She will be everything to him a wife could be, and, in the eyes of Rome, almost his wife... Almost.",
     "This is the story of a woman with a perfect memory, in a world built to make sure she is never remembered — and of the single word that would define her life."
-   ]
+   ],
+   "promo": "Rome, AD 31. Caenis, a slave secretary, forgets nothing. When she takes down a letter accusing Sejanus, the most feared man in Rome, of treason, every word becomes a secret that could cost her life, and the start of a story that will lead her to Vespasian's side: almost his wife.",
+   "promo_note": ""
   },
   "it": {
    "title": "QUASI · Libro I: Un nome nuovo",
@@ -21,7 +23,9 @@
     "È diventata la custode di un segreto che potrebbe distruggere il secondo uomo più potente di Roma, e non può più dimenticarlo.",
     "La libertà, quando arriva, le dà un nome tutto suo: Antonia Caenis. Le dà anche Vespasiano, figlio di un esattore delle tasse in ascesa verso un trono che nessuno ancora immagina sarà suo, e un amore che la legge non le permetterà mai di rivendicare. Sarà per lui tutto ciò che una moglie può essere e, agli occhi di Roma, quasi sua moglie... Quasi.",
     "È la storia di una donna dalla memoria perfetta, in un mondo costruito perché nessuno la ricordi, e dell'unica parola che avrebbe definito la sua vita."
-   ]
+   ],
+   "promo": "Roma, 31 d.C. Caenis, schiava e segretaria, non dimentica nulla. Quando trascrive una lettera che accusa di tradimento Seiano, l'uomo più temuto di Roma, ogni parola diventa un segreto che può costarle la vita. E l'inizio di una storia che la porterà accanto a Vespasiano: quasi sua moglie.",
+   "promo_note": ""
   },
   "de": {
    "title": "ALMOST · Buch I: A New Name",
@@ -33,7 +37,9 @@
     "Die Freiheit, als sie kommt, gibt Caenis einen eigenen Namen: Antonia Caenis. Sie gibt ihr auch Vespasian – den Sohn eines Steuereintreibers auf dem Weg zu einem Thron, den noch niemand für seinen hält – und eine Liebe, die das Gesetz ihr niemals zugestehen wird. Sie wird ihm alles sein, was eine Ehefrau sein kann, und in den Augen Roms fast seine Frau ... Fast.",
     "Dies ist die Geschichte einer Frau mit einem vollkommenen Gedächtnis, in einer Welt, die dafür gemacht ist, dass sich niemand an sie erinnert – und des einen Wortes, das ihr Leben bestimmen sollte.",
     "Die deutsche Übersetzung erscheint demnächst; die englische Ausgabe ist bereits erhältlich."
-   ]
+   ],
+   "promo": "Rom, 31 n. Chr. Caenis, Sklavin und Sekretärin, vergisst nichts. Als sie einen Brief niederschreibt, der Sejan, den meistgefürchteten Mann Roms, des Verrats bezichtigt, wird jedes Wort zu einem Geheimnis, das sie das Leben kosten kann. Und zum Beginn einer Geschichte, die sie an Vespasians Seite führt: fast seine Frau.",
+   "promo_note": ""
   }
  },
  "author": {
