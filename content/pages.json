@@ -1,0 +1,71 @@
+{
+ "_help": "Texts for the book page (homepage) and the author page. Each paragraph is one string. The first book paragraph is shown as the hook.",
+ "book": {
+  "en": {
+   "title": "ALMOST · Book I: A New Name",
+   "paras": [
+    "History remembers the emperors. It rarely remembers the women who made them.",
+    "Rome, 31 AD. The man everyone fears is not the emperor. Tiberius has withdrawn to Capri, and his praetorian prefect, Sejanus, has never stood closer to the throne he is rumoured to want.",
+    "Caenis is a slave — a secretary trained to write another woman's words, and never her own. But her mind forgets nothing. When her mistress dictates a single letter naming Sejanus a traitor, then orders the wax scraped clean, Caenis tells her the truth: it makes no difference. The words are already hers to keep.",
+    "She has become the carrier of a secret that could destroy the second most powerful man in Rome — and she cannot un-know it.",
+    "Freedom, when it comes, gives Caenis a name of her own, Antonia Caenis. It also gives her Vespasian — a tax collector's son rising toward a throne no one yet imagines is his — and a love the law will never let her claim. She will be everything to him a wife could be, and, in the eyes of Rome, almost his wife... Almost.",
+    "This is the story of a woman with a perfect memory, in a world built to make sure she is never remembered — and of the single word that would define her life."
+   ]
+  },
+  "it": {
+   "title": "QUASI · Libro I: Un nome nuovo",
+   "paras": [
+    "La storia ricorda gli imperatori. Ricorda di rado le donne che li hanno resi tali.",
+    "Roma, 31 d.C. L'uomo che tutti temono non è l'imperatore. Tiberio si è ritirato a Capri, e il suo prefetto del pretorio, Seiano, non è mai stato così vicino al trono che, si mormora, desidera.",
+    "Caenis è una schiava: una segretaria addestrata a scrivere le parole di un'altra donna, mai le proprie. Ma la sua mente non dimentica nulla. Quando la sua padrona le detta una sola lettera che accusa Seiano di tradimento, e poi ordina di raschiare la cera, Caenis le dice la verità: non cambia nulla. Le parole sono già sue.",
+    "È diventata la custode di un segreto che potrebbe distruggere il secondo uomo più potente di Roma, e non può più dimenticarlo.",
+    "La libertà, quando arriva, le dà un nome tutto suo: Antonia Caenis. Le dà anche Vespasiano, figlio di un esattore delle tasse in ascesa verso un trono che nessuno ancora immagina sarà suo, e un amore che la legge non le permetterà mai di rivendicare. Sarà per lui tutto ciò che una moglie può essere e, agli occhi di Roma, quasi sua moglie... Quasi.",
+    "È la storia di una donna dalla memoria perfetta, in un mondo costruito perché nessuno la ricordi, e dell'unica parola che avrebbe definito la sua vita."
+   ]
+  },
+  "de": {
+   "title": "ALMOST · Buch I: A New Name",
+   "paras": [
+    "Die Geschichte erinnert sich an die Kaiser. An die Frauen, die sie zu Kaisern machten, erinnert sie sich selten.",
+    "Rom, 31 n. Chr. Der Mann, den alle fürchten, ist nicht der Kaiser. Tiberius hat sich nach Capri zurückgezogen, und sein Prätorianerpräfekt Sejan stand dem Thron, den er angeblich begehrt, nie so nah.",
+    "Caenis ist eine Sklavin – eine Sekretärin, ausgebildet, die Worte einer anderen Frau zu schreiben, nie ihre eigenen. Doch ihr Gedächtnis vergisst nichts. Als ihre Herrin ihr einen einzigen Brief diktiert, der Sejan als Verräter benennt, und dann befiehlt, das Wachs glatt zu kratzen, sagt Caenis ihr die Wahrheit: Es macht keinen Unterschied. Die Worte gehören längst ihr.",
+    "Sie ist zur Trägerin eines Geheimnisses geworden, das den zweitmächtigsten Mann Roms vernichten könnte – und sie kann es nicht mehr vergessen.",
+    "Die Freiheit, als sie kommt, gibt Caenis einen eigenen Namen: Antonia Caenis. Sie gibt ihr auch Vespasian – den Sohn eines Steuereintreibers auf dem Weg zu einem Thron, den noch niemand für seinen hält – und eine Liebe, die das Gesetz ihr niemals zugestehen wird. Sie wird ihm alles sein, was eine Ehefrau sein kann, und in den Augen Roms fast seine Frau ... Fast.",
+    "Dies ist die Geschichte einer Frau mit einem vollkommenen Gedächtnis, in einer Welt, die dafür gemacht ist, dass sich niemand an sie erinnert – und des einen Wortes, das ihr Leben bestimmen sollte.",
+    "Die deutsche Übersetzung erscheint demnächst; die englische Ausgabe ist bereits erhältlich."
+   ]
+  }
+ },
+ "author": {
+  "en": {
+   "title": "The author",
+   "paras": [
+    "I was born in Turin, Italy, in 1964, and now live in southern Germany.",
+    "I studied at the Politecnico di Torino and have worked for more than 30 years in high tech. I have many hobbies and an endless curiosity, and for years I have been passionate about the history of the early Roman Empire.",
+    "I began writing novels because I was looking for something creative and restful: something to take me away, at least for a few hours a week, from the high-speed life of high tech. I had great fun writing this book, and using the power of AI for the research.",
+    "This is the first of four books describing this period of Roman history through the eyes of someone who was inside the picture, yet under the historians' radar.",
+    "Caenis, later Antonia Caenis, will guide us through the years from Tiberius to the accession of Titus Flavius Vespasianus, founder of the Flavian dynasty. I'm sure you will enjoy reading it."
+   ]
+  },
+  "it": {
+   "title": "L'autore",
+   "paras": [
+    "Sono nato a Torino nel 1964 e oggi vivo nella Germania meridionale.",
+    "Mi sono laureato al Politecnico di Torino e lavoro da oltre trent'anni nell'alta tecnologia. Ho molti hobby e una curiosità infinita, e da anni sono appassionato della storia del primo Impero romano.",
+    "Ho iniziato a scrivere romanzi perché cercavo qualcosa di creativo e rilassante, che mi portasse via, almeno per qualche ora alla settimana, dalla vita ad alta velocità dell'alta tecnologia. Mi sono divertito molto a scrivere questo libro e a usare la potenza dell'intelligenza artificiale per le ricerche.",
+    "È il primo di quattro libri che raccontano questo periodo della storia romana attraverso gli occhi di qualcuno che era dentro il quadro, ma sfuggito agli storici.",
+    "Caenis, poi Antonia Caenis, ci accompagnerà negli anni che vanno da Tiberio all'ascesa di Tito Flavio Vespasiano, fondatore della dinastia flavia. Sono sicuro che vi divertirete a leggerlo."
+   ]
+  },
+  "de": {
+   "title": "Der Autor",
+   "paras": [
+    "Ich wurde 1964 in Turin geboren und lebe heute in Süddeutschland.",
+    "Ich habe am Politecnico di Torino studiert und arbeite seit mehr als 30 Jahren in der Hightech-Branche. Ich habe viele Hobbys, eine grenzenlose Neugier und interessiere mich seit Jahren leidenschaftlich für die Geschichte der frühen Kaiserzeit.",
+    "Mit dem Schreiben von Romanen habe ich begonnen, weil ich etwas Kreatives und Entspannendes suchte – etwas, das mich wenigstens ein paar Stunden pro Woche aus dem schnellen Hightech-Alltag holt. Das Schreiben dieses Buches hat mir großen Spaß gemacht, ebenso die Recherche mit Hilfe künstlicher Intelligenz.",
+    "Es ist das erste von vier Büchern, die diese Epoche der römischen Geschichte aus der Sicht einer Person erzählen, die mitten im Geschehen stand, aber unter dem Radar der Historiker blieb.",
+    "Caenis, später Antonia Caenis, begleitet uns durch die Jahre von Tiberius bis zum Herrschaftsantritt des Titus Flavius Vespasianus, des Begründers der flavischen Dynastie. Ich bin sicher, Sie werden beim Lesen viel Freude haben."
+   ]
+  }
+ }
+}

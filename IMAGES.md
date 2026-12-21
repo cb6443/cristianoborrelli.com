@@ -58,3 +58,8 @@ Landscape 16:10, 1200 × 750 px.
 ## Alt text
 
 Each picture gets the article title as its description for screen readers and Google. For a better one, add `"image_alt": "..."` to that article's `en`, `it` and `de` blocks in `content/articles.json`.
+
+## Book and author pages
+- `assets/img/hero-rome.webp`: panorama strip under the menu on the homepage (about 2048×295, wide and low).
+- `assets/img/author.webp`: author photo on the Author page (portrait, about 800×1200).
+- Book blurb and author bio texts are in `content/pages.json`.

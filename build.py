@@ -16,6 +16,7 @@ ARTS = json.loads((C / "articles.json").read_text(encoding="utf-8"))
 FACTS = json.loads((C / "factchecks.json").read_text(encoding="utf-8"))
 SHORTS = json.loads((C / "shorts.json").read_text(encoding="utf-8"))
 MOTIFS = json.loads((C / "motifs.json").read_text(encoding="utf-8"))
+PAGES = json.loads((C / "pages.json").read_text(encoding="utf-8"))
 _cr = C / "credits.json"
 CREDITS = json.loads(_cr.read_text(encoding="utf-8")) if _cr.is_file() else {}
 PAL = SITE["palette"]
@@ -27,6 +28,27 @@ e = lambda s: html.escape(str(s), quote=True)
 
 # Texts used if content/site.json doesn't define them (yet)
 DEFAULT_UI = {
+    "nBook": {"en": "The Book", "it": "Il libro", "de": "Das Buch"},
+    "nAuthor": {"en": "The Author", "it": "L'autore", "de": "Der Autor"},
+    "nAsk": {"en": "Ask the Archeologist", "it": "Chiedi all'archeologo", "de": "Frag den Archäologen"},
+    "navCats": {"en": {"women": "Women of Rome", "power": "Emperors & Power", "life": "Daily Life"},
+                "it": {"women": "Donne di Roma", "power": "Imperatori e potere", "life": "Vita quotidiana"},
+                "de": {"women": "Frauen Roms", "power": "Kaiser & Macht", "life": "Alltag"}},
+    "catIntro": {"en": {"women": "The women behind the emperors: what the sources say, where they fall silent, and what historians have guessed since.",
+                        "power": "Tiberius, Sejanus, Caligula, Claudius and Vespasian: power in Rome from AD 31 to AD 75.",
+                        "life": "How ordinary Romans lived, ate, wrote and travelled, and the places where the story happens."},
+                 "it": {"women": "Le donne dietro gli imperatori: cosa dicono le fonti, dove tacciono e cosa hanno ipotizzato gli storici.",
+                        "power": "Tiberio, Seiano, Caligola, Claudio e Vespasiano: il potere a Roma dal 31 al 75 d.C.",
+                        "life": "Come vivevano, mangiavano, scrivevano e viaggiavano i Romani comuni, e i luoghi in cui si svolge la storia."},
+                 "de": {"women": "Die Frauen hinter den Kaisern: was die Quellen sagen, wo sie schweigen und was Historiker seitdem vermuten.",
+                        "power": "Tiberius, Sejan, Caligula, Claudius und Vespasian: Macht in Rom von 31 bis 75 n. Chr.",
+                        "life": "Wie einfache Römer lebten, aßen, schrieben und reisten, und die Orte, an denen die Geschichte spielt."}},
+    "askT": {"en": "Ask the Archeologist: coming soon", "it": "Chiedi all'archeologo: in arrivo", "de": "Frag den Archäologen: demnächst"},
+    "askP": {"en": "Soon you will be able to ask our guide Clio anything about Rome. She answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess. Until then, watch the Shorts.",
+             "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
+             "de": "Bald kannst du unsere Führerin Clio alles über Rom fragen. Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts."},
+    "authorPhoto": {"en": "Cristiano Borrelli at the helm of a sailing boat", "it": "Cristiano Borrelli al timone di una barca a vela", "de": "Cristiano Borrelli am Steuer eines Segelboots"},
+    "heroAlt": {"en": "Panorama of ancient Rome", "it": "Panorama dell'antica Roma", "de": "Panorama des antiken Rom"},
     "bannerAlt": {"en": "Cristiano Borrelli, ALMOST: Antonia Caenis narrates the rise of Vespasian",
                   "it": "Cristiano Borrelli, QUASI: Antonia Caenis narra l'ascesa di Vespasiano",
                   "de": "Cristiano Borrelli, ALMOST: Antonia Caenis erzählt vom Aufstieg Vespasians"},
@@ -41,6 +63,27 @@ def ui(lang, key):
 # ---------- URLs ----------
 def home_path(lang):
     return "/" if lang == "en" else f"/{lang}/"
+
+
+SLUGS = {
+    "author": {"en": "author", "it": "autore", "de": "autor"},
+    "women": {"en": "women-of-rome", "it": "donne-di-roma", "de": "frauen-roms"},
+    "power": {"en": "emperors-and-power", "it": "imperatori-e-potere", "de": "kaiser-und-macht"},
+    "life": {"en": "daily-life", "it": "vita-quotidiana", "de": "alltag"},
+    "facts": {"en": "fact-checks", "it": "verifiche", "de": "faktenchecks"},
+    "ask": {"en": "ask-the-archeologist", "it": "chiedi-all-archeologo", "de": "frag-den-archaeologen"},
+}
+NAV_CATS = ["women", "power", "life"]
+# "places" articles are shown under Daily Life
+CAT_OF = lambda a: "life" if a["category"] == "places" else a["category"]
+
+
+def page_path(key, lang):
+    return f"/{lang}/{SLUGS[key][lang]}/"
+
+
+def page_alts(key):
+    return {l: page_path(key, l) for l in LANGS}
 
 
 def art_path(a, lang):
@@ -121,16 +164,15 @@ def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, no
 <body>"""
 
 
-def header(lang, alternates):
-    cats = ui(lang, "cats")
+def header(lang, alternates, active=None):
     hp = home_path(lang)
     btns = "".join(
         f'<a href="{alternates.get(l, home_path(l))}" hreflang="{l}" lang="{l}"'
         f'{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
-    nav = "".join(f'<a href="{hp}#{k}">{e(v)}</a>' for k, v in cats.items())
-    nav += (f'<a href="{hp}#shorts">{e(ui(lang, "nShorts"))}</a>'
-            f'<a href="{hp}#facts">{e(ui(lang, "nFacts"))}</a>'
-            f'<a href="{hp}#clio">{e(ui(lang, "nClio"))}</a>')
+    items = [("book", hp, ui(lang, "nBook")), ("author", page_path("author", lang), ui(lang, "nAuthor"))]
+    items += [(k, page_path(k, lang), ui(lang, "navCats")[k]) for k in NAV_CATS]
+    items += [("facts", page_path("facts", lang), ui(lang, "nFacts")), ("ask", page_path("ask", lang), ui(lang, "nAsk"))]
+    nav = "".join(f'<a href="{p}"{" aria-current=\"page\"" if k == active else ""}>{e(t)}</a>' for k, p, t in items)
     return f"""<header>
   <div class="wrap top">
     <a class="logo" href="{hp}">ALMOST<small>{e(ui(lang, "tag"))}</small></a>
@@ -147,19 +189,26 @@ def book_links(lang):
     return {k: (own.get(k) or en.get(k) or "") for k in ("kindle", "paperback")}
 
 
-def promo(lang):
+def buy_buttons(lang, vertical=False):
     bl = book_links(lang)
-    cov = find_image("", f"cover-{lang}") or find_image("", "cover-en")
-    cover_html = (f'<img class="bk" src="{cov}" alt="{e(ui(lang, "p1h"))}" width="300" height="398" loading="lazy">'
-                  if cov else '<div class="bk">ALMOST</div>')
-    buttons = "".join(
-        f'<a class="btn{" alt" if k == "paperback" else ""}" href="{e(bl[k])}" rel="noopener">{e(ui(lang, label))}</a>'
+    return "".join(
+        f'<a class="btn {"kindle" if k == "kindle" else "paper"}" href="{e(bl[k])}" rel="noopener">{e(ui(lang, label))}</a>'
         for k, label in (("kindle", "buy"), ("paperback", "buyPb")) if bl[k].startswith("http"))
+
+
+def cover_src(lang):
+    return find_image("", f"cover-{lang}") or find_image("", "cover-en")
+
+
+def promo(lang):
+    cov = cover_src(lang)
+    cover_html = (f'<img class="bk" src="{cov}" alt="{e(PAGES["book"][lang]["title"])}" width="300" height="398" loading="lazy">'
+                  if cov else '<div class="bk">ALMOST</div>')
     return f"""<section class="promo" aria-label="Book">
   <div class="wrap">
-    {cover_html}
-    <div><h2>{e(ui(lang, "p1h"))}</h2><p>{e(ui(lang, "p1p"))}</p></div>
-    <div class="buy">{buttons}</div>
+    <a href="{home_path(lang)}">{cover_html}</a>
+    <div><h2>{e(PAGES["book"][lang]["title"])}</h2><p>{e(ui(lang, "p1p"))}</p></div>
+    <div class="buy">{buy_buttons(lang)}</div>
   </div>
 </section>"""
 
@@ -177,63 +226,108 @@ def meta_line(a, lang):
     return f'{a["minutes"]} {e(ui(lang, "min"))}'
 
 
-# ---------- home page ----------
+# ---------- home page = the book ----------
+def card(a, lang):
+    return (f'<a class="card" href="{art_path(a, lang)}"><span class="thumb">{art_img(a, lang, "k" + a["id"])}</span>'
+            f'<h3>{e(a[lang]["title"])}</h3><p>{e(a[lang]["excerpt"])}</p>'
+            f'<span class="rt">{meta_line(a, lang)}</span></a>')
+
+
 def home(lang):
-    cats = ui(lang, "cats")
+    bk = PAGES["book"][lang]
     alts = {l: home_path(l) for l in LANGS}
-    by_id = {a["id"]: a for a in ARTS}
-    f = by_id[SITE["featured"]]
-    lead = (f'<a class="lead" href="{art_path(f, lang)}"><span class="thumb">{art_img(f, lang, "lead", eager=True)}</span>'
-            f'<p class="cat">{e(cats[f["category"]])}</p><h1>{e(f[lang]["title"])}</h1><p>{e(f[lang]["excerpt"])}</p>'
-            f'<p class="rt">{meta_line(f, lang)}</p></a>')
-    side = "".join(
-        f'<a class="mini" href="{art_path(x, lang)}"><span class="thumb">{art_img(x, lang, "s" + x["id"])}</span>'
-        f'<span><span class="cat">{e(cats[x["category"]])}</span><h3>{e(x[lang]["title"])}</h3>'
-        f'<span class="rt">{meta_line(x, lang)}</span></span></a>' for x in (by_id[i] for i in SITE["side"]))
-    secs = ""
-    for k, name in cats.items():
-        items = [a for a in ARTS if a["category"] == k]
-        if not items:
-            continue
-        b = items[0]
-        rest = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in items[1:])
-        secs += (f'<section class="sec" id="{k}"><h2>{e(name)}</h2><a class="big" href="{art_path(b, lang)}">'
-                 f'<span class="thumb">{art_img(b, lang, "c" + b["id"])}</span>'
-                 f'<h3>{e(b[lang]["title"])}</h3><p>{e(b[lang]["excerpt"])}</p><span class="rt">{meta_line(b, lang)}</span></a>'
-                 f'<ul>{rest}</ul></section>')
+    hero = find_image("", "hero-rome")
+    cov = cover_src(lang)
+    paras = bk["paras"]
+    blurb = f'<p class="hook">{e(paras[0])}</p>' + "".join(f"<p>{e(p)}</p>" for p in paras[1:])
+    bl = book_links(lang)
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": bk["title"], "inLanguage": lang,
+          "author": {"@type": "Person", "name": SITE["author"], "url": DOMAIN + page_path("author", lang)},
+          "url": DOMAIN + home_path(lang), "description": " ".join(paras[:2])}
+    if cov:
+        ld["image"] = DOMAIN + cov
+    same = [u for u in bl.values() if u.startswith("http")]
+    if same:
+        ld["sameAs"] = same
+    page = head(lang, f'{bk["title"]} | {SITE["author"]}', paras[0] + " " + paras[1], home_path(lang), alts, "book", ld)
+    page += header(lang, alts, "book")
+    page += "<main>"
+    if hero:
+        page += f'<section class="hero"><img src="{hero}" alt="{e(ui(lang, "heroAlt"))}" width="2048" height="295" fetchpriority="high"></section>'
+    page += f"""<section class="wrap book">
+  <img class="cover" src="{cov}" alt="{e(bk['title'])}" width="300" height="398">
+  <div class="blurb"><h1 class="sr">{e(bk['title'])}</h1>{blurb}</div>
+  <div class="buycol">{buy_buttons(lang, True)}</div>
+</section>
+</main>"""
+    page += footer(lang)
+    return page
+
+
+def author_page(lang):
+    a = PAGES["author"][lang]
+    alts = page_alts("author")
+    photo = find_image("", "author")
+    body = "".join(f"<p>{e(p)}</p>" for p in a["paras"])
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": SITE["author"], "url": DOMAIN + page_path("author", lang)}
+    page = head(lang, f'{a["title"]} | {SITE["author"]}', " ".join(a["paras"][:2]), page_path("author", lang), alts, "profile", ld)
+    page += header(lang, alts, "author")
+    pic = f'<img class="photo" src="{photo}" alt="{e(ui(lang, "authorPhoto"))}" width="800" height="1193">' if photo else ""
+    page += f'<main><section class="wrap author">{pic}<div><h1>{e(SITE["author"])}</h1>{body}</div></section></main>'
+    page += promo(lang)
+    page += footer(lang)
+    return page
+
+
+def category_page(key, lang):
+    name = ui(lang, "navCats")[key]
+    intro = ui(lang, "catIntro")[key]
+    items = sorted((a for a in ARTS if CAT_OF(a) == key), key=lambda a: not has_body(a, lang))  # finished articles first
+    alts = page_alts(key)
+    page = head(lang, f"{name} | ALMOST", intro, page_path(key, lang), alts)
+    page += header(lang, alts, key)
+    page += (f'<main class="wrap listing"><h1>{e(name)}</h1><p class="lead">{e(intro)}</p>'
+             f'<div class="cards">{"".join(card(a, lang) for a in items)}</div></main>')
+    page += promo(lang)
+    page += footer(lang)
+    return page
+
+
+def facts_page(lang):
+    alts = page_alts("facts")
+    vcol = {"legend": "#a3241a", "unc": "#9a6a12", "unp": "#4a3d6a"}
+    cards = "".join(
+        f'<div class="fc"><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"], find_image("facts", x["id"]), x[lang]["title"])}</span>'
+        f'<span class="vd" style="background:{vcol.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
+        f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p></div>' for x in FACTS)
+    t = ui(lang, "fcT")
+    page = head(lang, f"{t} | ALMOST", t, page_path("facts", lang), alts)
+    page += header(lang, alts, "facts")
+    page += f'<main class="wrap listing"><h1>{e(t)}</h1><div class="fg">{cards}</div></main>'
+    page += promo(lang)
+    page += footer(lang)
+    return page
+
+
+def ask_page(lang):
+    alts = page_alts("ask")
     reel = "".join(
         f'<div class="short"><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
         f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
         f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3></div>' for i, s in enumerate(SHORTS))
-    vcol = {"legend": "#a3241a", "unc": "#9a6a12", "unp": "#4a3d6a"}
-    facts = "".join(
-        f'<div class="fc"><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"], find_image("facts", x["id"]), x[lang]["title"])}</span>'
-        f'<span class="vd" style="background:{vcol.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
-        f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p></div>' for x in FACTS)
-    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "ALMOST", "url": DOMAIN + home_path(lang),
-          "inLanguage": lang, "author": {"@type": "Person", "name": SITE["author"]}}
-    page = head(lang, ui(lang, "homeTitle"), ui(lang, "homeDesc"), home_path(lang), alts, jsonld=ld)
-    page += header(lang, alts)
-    ban = find_image("", f"banner-{lang}") or find_image("", "banner-en")
-    banner = (f'<section class="banner wrap"><img src="{ban}" alt="{e(ui(lang, "bannerAlt"))}" width="2400" height="652" '
-              f'fetchpriority="high"></section>') if ban else ""
+    page = head(lang, f'{ui(lang, "nAsk")} | ALMOST', ui(lang, "askP"), page_path("ask", lang), alts)
+    page += header(lang, alts, "ask")
     page += f"""<main>
-{banner}
-<section class="wrap feat" aria-label="Featured">{lead}<div class="stack3">{side}</div></section>
-{promo(lang)}
-<div class="wrap secs">{secs}</div>
+<section id="clio"><div class="wrap">
+  <div class="thumb clioart">{thumb("tablet", "women", "clio", find_image("", "clio"), "Clio")}</div>
+  <div><h1>{e(ui(lang, "askT"))}</h1><p>{e(ui(lang, "askP"))}</p></div>
+</div></section>
 <section id="shorts"><div class="wrap">
   <h2>{e(ui(lang, "shT"))}</h2><p class="sub">{e(ui(lang, "shS"))}</p>
   <div class="reel" id="reel" tabindex="0">{reel}</div>
   <div class="sbar"><button id="prev" type="button" aria-label="Previous">‹</button><button id="next" type="button" aria-label="Next">›</button></div>
   <p class="note">{e(ui(lang, "shN"))}</p>
 </div></section>
-<section id="facts" class="wrap"><h2>{e(ui(lang, "fcT"))}</h2><div class="fg">{facts}</div></section>
-<section id="clio"><div class="wrap">
-  <div class="thumb clioart">{thumb("tablet", "women", "clio", find_image("", "clio"), "Clio")}</div>
-  <div><h2>{e(ui(lang, "clT"))}</h2><p>{e(ui(lang, "clP"))}</p></div>
-</div></section>
-<section id="news"><div class="wrap"><div><h2>{e(ui(lang, "nwT"))}</h2><p>{e(ui(lang, "nwP"))}</p></div></div></section>
 </main>"""
     page += footer(lang)
     return page
@@ -255,15 +349,15 @@ def article(a, lang):
     c = CREDITS.get(a["id"], {})
     ctext = c.get(lang) or c.get("en") if isinstance(c, dict) else ""
     credit = f'<p class="credit">{e(ctext)}</p>' if ctext and find_image("articles", a["id"]) else ""
-    rel = [x for x in ARTS if x["category"] == a["category"] and x["id"] != a["id"]]
+    rel = [x for x in ARTS if CAT_OF(x) == CAT_OF(a) and x["id"] != a["id"]]
     related = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in rel)
     page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full,
                 image=find_image("articles", a["id"]))
-    page += header(lang, alts)
+    page += header(lang, alts, CAT_OF(a))
     page += f"""<main class="wrap article">
 <article class="in">
   <a class="back" href="{home_path(lang)}">{e(ui(lang, "back"))}</a>
-  <p class="cat"><a href="{home_path(lang)}#{a['category']}">{e(cats[a['category']])}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
+  <p class="cat"><a href="{page_path(CAT_OF(a), lang)}">{e(ui(lang, "navCats")[CAT_OF(a)])}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
   <h1>{e(t['title'])}</h1>
   <p class="standfirst">{e(t['excerpt'])}</p>
   <div class="thumb wide">{art_img(a, lang, 'a', eager=True)}</div>
@@ -271,7 +365,7 @@ def article(a, lang):
   <div class="body">{body}</div>
   {src}
 </article>
-<aside class="in related"><h2>{e(ui(lang, "related"))} {e(cats[a['category']])}</h2><ul>{related}</ul></aside>
+<aside class="in related"><h2>{e(ui(lang, "related"))} {e(ui(lang, "navCats")[CAT_OF(a)])}</h2><ul>{related}</ul></aside>
 </main>
 {promo(lang)}"""
     page += footer(lang)
@@ -297,6 +391,8 @@ def sitemap():
             rows.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
 
     entry({l: home_path(l) for l in LANGS})
+    for k in SLUGS:
+        entry(page_alts(k))
     for a in ARTS:
         langs = [l for l in LANGS if has_body(a, l)]
         if langs:
@@ -318,6 +414,11 @@ def main():
     pages = {}
     for l in LANGS:
         pages[home_path(l)] = home(l)
+        pages[page_path("author", l)] = author_page(l)
+        for k in NAV_CATS:
+            pages[page_path(k, l)] = category_page(k, l)
+        pages[page_path("facts", l)] = facts_page(l)
+        pages[page_path("ask", l)] = ask_page(l)
         for a in ARTS:
             pages[art_path(a, l)] = article(a, l)
     pages["/404.html"] = not_found()
@@ -330,7 +431,7 @@ def main():
     for path, text in pages.items():
         write(path, text)
     n = len(pages) - 2
-    indexed = sum(1 for a in ARTS for l in LANGS if has_body(a, l)) + len(LANGS)
+    indexed = sum(1 for a in ARTS for l in LANGS if has_body(a, l)) + len(LANGS) * (1 + len(SLUGS))
     print(f"Built {n} pages ({indexed} in the sitemap, the rest marked noindex until their text is written).")
 
 
