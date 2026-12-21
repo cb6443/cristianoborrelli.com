@@ -162,12 +162,12 @@
  },
  "book_links": {
   "en": {
-   "kindle": "https://www.amazon.de/-/en/CRISTIANO-BORRELLI-ebook/dp/B0H971D7WW",
-   "paperback": "https://www.amazon.de/-/en/ALMOST-NAME-ANTONIA-CAENIS-VESPASIAN/dp/B0HBT2BQ31"
+   "kindle": "https://www.amazon.com/ALMOST-NAME-ANTONIA-CAENIS-VESPASIAN-ebook/dp/B0H971D7WW",
+   "paperback": "https://www.amazon.com/ALMOST-NAME-ANTONIA-CAENIS-VESPASIAN/dp/B0HBT2BQ31"
   },
   "it": {
-   "kindle": "https://www.amazon.de/-/en/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE-ebook/dp/B0HGBZ32CV",
-   "paperback": "https://www.amazon.de/-/en/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE/dp/B0HGDS5XW5"
+   "kindle": "https://www.amazon.it/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE-ebook/dp/B0HGBZ32CV",
+   "paperback": "https://www.amazon.it/QUASI-ANTONIA-LASCESA-VESPASIANO-IMPERIALE/dp/B0HGDS5XW5/"
   },
   "de": {
    "kindle": "",
