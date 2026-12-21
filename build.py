@@ -358,7 +358,7 @@ def article(a, lang):
     page += header(lang, alts, CAT_OF(a))
     page += f"""<main class="wrap article">
 <article class="in">
-  <a class="back" href="{home_path(lang)}">{e(ui(lang, "back"))}</a>
+  <a class="back" href="{page_path(CAT_OF(a), lang)}">← {e(ui(lang, "navCats")[CAT_OF(a)])}</a>
   <p class="cat"><a href="{page_path(CAT_OF(a), lang)}">{e(ui(lang, "navCats")[CAT_OF(a)])}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
   <h1>{e(t['title'])}</h1>
   <p class="standfirst">{e(t['excerpt'])}</p>
