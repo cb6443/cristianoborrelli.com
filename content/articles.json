@@ -167,23 +167,23 @@
   "motif": "coins",
   "minutes": 4,
   "en": {
-   "slug": "pallas-from-antonias-slave-to-claudiuss-treasurer",
-   "title": "Pallas: from Antonia's slave to Claudius's treasurer",
-   "excerpt": "The freedman who carried Antonia's letter rose to run the emperor's finances and received a praetor's honours.",
+   "slug": "pallas-from-antonias-freedman-to-claudiuss-treasurer",
+   "title": "Pallas: from Antonia's freedman to Claudius's treasurer",
+   "excerpt": "The man who carried Antonia's letter rose to run the emperor's finances and received a praetor's honours.",
    "body": "",
    "sources": ""
   },
   "it": {
-   "slug": "pallante-da-schiavo-di-antonia-a-tesoriere",
-   "title": "Pallante: da schiavo di Antonia a tesoriere di Claudio",
-   "excerpt": "Il liberto che portò la lettera di Antonia arrivò a gestire le finanze dell'imperatore e ricevette gli onori di pretore.",
+   "slug": "pallante-da-liberto-di-antonia-a-tesoriere",
+   "title": "Pallante: da liberto di Antonia a tesoriere di Claudio",
+   "excerpt": "L'uomo che portò la lettera di Antonia arrivò a gestire le finanze dell'imperatore e ricevette gli onori di pretore.",
    "body": "",
    "sources": ""
   },
   "de": {
-   "slug": "pallas-vom-sklaven-antonias-zum-schatzmeister",
-   "title": "Pallas: vom Sklaven Antonias zum Schatzmeister des Claudius",
-   "excerpt": "Der Freigelassene, der Antonias Brief überbrachte, stieg zum Verwalter der kaiserlichen Finanzen auf und erhielt die Ehren eines Prätors.",
+   "slug": "pallas-vom-freigelassenen-antonias-zum-schatzmeister",
+   "title": "Pallas: vom freigelassenen Antonias zum Schatzmeister des Claudius",
+   "excerpt": "Der Man, der Antonias Brief überbrachte, stieg zum Verwalter der kaiserlichen Finanzen auf und erhielt die Ehren eines Prätors.",
    "body": "",
    "sources": ""
   }
