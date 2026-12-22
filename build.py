@@ -17,6 +17,18 @@ FACTS = json.loads((C / "factchecks.json").read_text(encoding="utf-8"))
 SHORTS = json.loads((C / "shorts.json").read_text(encoding="utf-8"))
 MOTIFS = json.loads((C / "motifs.json").read_text(encoding="utf-8"))
 PAGES = json.loads((C / "pages.json").read_text(encoding="utf-8"))
+# Article texts can live in their own file, content/articles/<id>.json.
+# Anything there (body, sources, captions...) is added on top of articles.json.
+for _a in ARTS:
+    _f = C / "articles" / f"{_a['id']}.json"
+    if _f.exists():
+        _x = json.loads(_f.read_text(encoding="utf-8"))
+        for _k, _v in _x.items():
+            if _k in LANGS:
+                _a[_k].update(_v)
+            elif not _k.startswith("_"):
+                _a[_k] = _v
+
 _cr = C / "credits.json"
 CREDITS = json.loads(_cr.read_text(encoding="utf-8")) if _cr.is_file() else {}
 PAL = SITE["palette"]
@@ -336,6 +348,20 @@ def ask_page(lang):
 
 
 # ---------- article page ----------
+def compare_html(a, lang):
+    """'Then and now' pair: two pictures side by side with captions."""
+    figs = []
+    for item in a.get("compare", []):
+        src = find_image("articles", item["img"])
+        if not src:
+            continue
+        cap = item["caption"][lang]
+        credit = item.get("credit", {}).get(lang, "")
+        figs.append(f'<figure><img src="{src}" alt="{e(cap)}" width="1200" height="900" loading="lazy">'
+                    f'<figcaption>{e(cap)}{(" · " + e(credit)) if credit else ""}</figcaption></figure>')
+    return f'<div class="compare">{"".join(figs)}</div>' if figs else ""
+
+
 def article(a, lang):
     t = a[lang]
     cats = ui(lang, "cats")
@@ -346,7 +372,7 @@ def article(a, lang):
           "inLanguage": lang, "url": url, "mainEntityOfPage": url,
           "author": {"@type": "Person", "name": SITE["author"]},
           "publisher": {"@type": "Person", "name": SITE["author"]}}
-    body = t["body"] if full else f'<p class="stub">{e(ui(lang, "stub"))}</p>'
+    body = t["body"].replace("[[compare]]", compare_html(a, lang)) if full else f'<p class="stub">{e(ui(lang, "stub"))}</p>'
     src = f'<p class="src"><b>{e(ui(lang, "src"))}:</b> {e(t["sources"])}</p>' if full and t.get("sources") else ""
     c = CREDITS.get(a["id"], {})
     ctext = c.get(lang) or c.get("en") if isinstance(c, dict) else ""
