@@ -63,3 +63,7 @@ Each picture gets the article title as its description for screen readers and Go
 - `assets/img/hero-rome.webp`: panorama strip under the menu on the homepage (about 2048×295, wide and low).
 - `assets/img/author.webp`: author photo on the Author page (portrait, about 800×1200).
 - Book blurb and author bio texts are in `content/pages.json`.
+
+## Share pictures and large covers (for Google and link previews)
+- `assets/img/og/<article-id>.jpg` – 1200×675 JPG copy of each article picture, used when a link is shared (some apps do not show WebP).
+- `assets/img/cover-large-en.jpg`, `cover-large-it.jpg` – 1200 px wide covers for Google's book data.

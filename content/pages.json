@@ -76,5 +76,68 @@
     "Ich habe diese Geschichte geschrieben, damit auch sie endlich in Erinnerung bleibt. Ich hoffe, sie leistet Ihnen so gute Gesellschaft wie mir."
    ]
   }
+ },
+ "seo": {
+  "en": {
+   "home_title": "ALMOST: a Novel of Ancient Rome | Cristiano Borrelli",
+   "home_desc": "ALMOST, a historical novel of Ancient Rome: AD 31, a slave secretary with a perfect memory, a letter that could topple Sejanus, and Vespasian.",
+   "author_title": "Cristiano Borrelli, author of ALMOST",
+   "author_desc": "Cristiano Borrelli, born in Turin in 1964 and living in Bavaria, writes ALMOST, a four-book series about Caenis and Vespasian in Ancient Rome.",
+   "cats": {
+    "women": "Women of Ancient Rome",
+    "power": "Roman Emperors and Power",
+    "life": "Daily Life in Ancient Rome",
+    "facts": "Ancient Rome Fact Checks",
+    "ask": "Ask the Archeologist about Rome"
+   },
+   "facts_desc": "Popular stories about Ancient Rome checked against the sources: legend, uncertain or unprovable?",
+   "genre": "Historical fiction"
+  },
+  "it": {
+   "home_title": "QUASI: romanzo storico sull'antica Roma | Cristiano Borrelli",
+   "home_desc": "QUASI, romanzo storico sull'antica Roma: 31 d.C., una schiava segretaria dalla memoria perfetta, una lettera contro Seiano e Vespasiano.",
+   "author_title": "Cristiano Borrelli, autore di QUASI",
+   "author_desc": "Cristiano Borrelli, nato a Torino nel 1964 e residente in Baviera, scrive QUASI, una serie in quattro libri su Caenis e Vespasiano nell'antica Roma.",
+   "cats": {
+    "women": "Donne dell'antica Roma",
+    "power": "Imperatori romani e potere",
+    "life": "Vita quotidiana nell'antica Roma",
+    "facts": "Verifiche sui miti dell'antica Roma",
+    "ask": "Chiedi all'archeologo"
+   },
+   "facts_desc": "Storie famose sull'antica Roma verificate con le fonti: leggenda, incerta o non dimostrabile?",
+   "genre": "Romanzo storico"
+  },
+  "de": {
+   "home_title": "ALMOST: Ein Roman aus dem antiken Rom | Cristiano Borrelli",
+   "home_desc": "ALMOST, ein historischer Roman aus dem antiken Rom: 31 n. Chr., eine Sklavin mit perfektem Gedächtnis, ein Brief gegen Sejan und Vespasian.",
+   "author_title": "Cristiano Borrelli, Autor von ALMOST",
+   "author_desc": "Cristiano Borrelli, 1964 in Turin geboren und in Bayern zu Hause, schreibt ALMOST, eine vierteilige Reihe über Caenis und Vespasian im antiken Rom.",
+   "cats": {
+    "women": "Frauen im antiken Rom",
+    "power": "Römische Kaiser und Macht",
+    "life": "Alltag im antiken Rom",
+    "facts": "Faktenchecks zum antiken Rom",
+    "ask": "Frag den Archäologen"
+   },
+   "facts_desc": "Bekannte Geschichten über das antike Rom, an den Quellen geprüft: Legende, unsicher oder unbeweisbar?",
+   "genre": "Historischer Roman"
+  }
+ },
+ "book_meta": {
+  "_help": "Fill in what you know; empty fields are left out. Dates as YYYY-MM-DD. author_links: your Amazon author page, Goodreads, YouTube, Instagram...",
+  "en": {
+   "isbn_paperback": "",
+   "asin_kindle": "",
+   "date": "",
+   "pages": ""
+  },
+  "it": {
+   "isbn_paperback": "",
+   "asin_kindle": "",
+   "date": "",
+   "pages": ""
+  },
+  "author_links": []
  }
 }

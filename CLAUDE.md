@@ -42,3 +42,9 @@ via GitHub Pages from this repository (branch `main`, root folder).
 ## Preview
 
 Run `python3 build.py && python3 -m http.server 8000` and open the forwarded port 8000.
+
+## SEO
+- Page titles and descriptions for the homepage, author page and section pages are in `content/pages.json` → `seo` (keep descriptions under ~155 characters).
+- Book facts for Google (ISBN, ASIN, date, pages, author links) go in `content/pages.json` → `book_meta`; empty fields are left out.
+- `content/lastmod.json` is written by `build.py`: it keeps each page's first and last-changed date. Commit it; do not edit by hand.
+- `build.py` also writes `llms.txt`, a plain summary of the site for AI systems.

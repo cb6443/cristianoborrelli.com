@@ -5,7 +5,7 @@ Edit the files in content/, then run:  python3 build.py
 It writes the HTML pages, sitemap.xml and 404.html into this folder.
 Python standard library only. Do not edit the generated HTML by hand.
 """
-import json, html, shutil, datetime
+import json, html, re, shutil, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -65,6 +65,36 @@ DEFAULT_UI = {
                   "it": "Cristiano Borrelli, QUASI: Antonia Caenis narra l'ascesa di Vespasiano",
                   "de": "Cristiano Borrelli, ALMOST: Antonia Caenis erzählt vom Aufstieg Vespasians"},
 }
+
+
+SEO = PAGES.get("seo", {})
+BOOK_META = PAGES.get("book_meta", {})
+
+
+def seo(lang, key, default=""):
+    return SEO.get(lang, {}).get(key) or SEO.get("en", {}).get(key) or default
+
+
+def share_image(folder, name):
+    """A JPG for link previews (some apps do not show WebP), else the normal picture."""
+    return find_image("og", name) if folder == "articles" and find_image("og", name) else find_image(folder, name)
+
+
+# Page dates: a page's date changes only when its content changes (content/lastmod.json keeps the record).
+_LM_FILE = C / "lastmod.json"
+LASTMOD = json.loads(_LM_FILE.read_text(encoding="utf-8")) if _LM_FILE.is_file() else {}
+
+
+def page_dates(path, html_text):
+    """Return (first published, last changed) for a page, updating the record when the content changed."""
+    import hashlib
+    h = hashlib.sha1(html_text.encode("utf-8")).hexdigest()[:16]
+    rec = LASTMOD.get(path)
+    if not rec:
+        rec = LASTMOD[path] = {"first": TODAY, "date": TODAY, "hash": h}
+    elif rec["hash"] != h:
+        rec.update(date=TODAY, hash=h)
+    return rec["first"], rec["date"]
 
 
 def ui(lang, key):
@@ -247,6 +277,38 @@ def card(a, lang):
             f'<span class="rt">{meta_line(a, lang)}</span></a>')
 
 
+def book_ld(lang):
+    """Structured data for the book: Google and AI search read this."""
+    bk, bl = PAGES["book"][lang], book_links(lang)
+    ed = "it" if lang == "it" else "en"          # German readers get the English edition for now
+    meta = BOOK_META.get(ed, {})
+    big = find_image("", f"cover-large-{ed}") or cover_src(lang)
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": bk["title"],
+          "bookEdition": "1", "genre": seo(lang, "genre", "Historical fiction"), "inLanguage": ed,
+          "author": {"@type": "Person", "name": SITE["author"], "url": DOMAIN + page_path("author", lang)},
+          "url": DOMAIN + home_path(lang), "description": seo(lang, "home_desc", bk["paras"][0]),
+          "about": [{"@type": "Person", "name": "Antonia Caenis"}, {"@type": "Person", "name": "Vespasian"},
+                    {"@type": "Person", "name": "Sejanus"}, {"@type": "Place", "name": "Ancient Rome"}],
+          "isPartOf": {"@type": "BookSeries", "name": "ALMOST"}}
+    if big:
+        ld["image"] = DOMAIN + big
+    if meta.get("date"):
+        ld["datePublished"] = meta["date"]
+    if meta.get("pages"):
+        ld["numberOfPages"] = int(meta["pages"])
+    formats = []
+    for key, fmt, idk in (("kindle", "EBook", "asin_kindle"), ("paperback", "Paperback", "isbn_paperback")):
+        if bl[key].startswith("http"):
+            f = {"@type": "Book", "bookFormat": f"https://schema.org/{fmt}", "inLanguage": ed, "url": bl[key],
+                 "offers": {"@type": "Offer", "url": bl[key], "availability": "https://schema.org/InStock"}}
+            if meta.get(idk):
+                f["isbn" if fmt == "Paperback" else "identifier"] = meta[idk]
+            formats.append(f)
+    if formats:
+        ld["workExample"] = formats
+    return ld
+
+
 def home(lang):
     bk = PAGES["book"][lang]
     alts = {l: home_path(l) for l in LANGS}
@@ -255,15 +317,9 @@ def home(lang):
     paras = bk["paras"]
     blurb = f'<p class="hook">{e(paras[0])}</p>' + "".join(f"<p>{e(p)}</p>" for p in paras[1:])
     bl = book_links(lang)
-    ld = {"@context": "https://schema.org", "@type": "Book", "name": bk["title"], "inLanguage": lang,
-          "author": {"@type": "Person", "name": SITE["author"], "url": DOMAIN + page_path("author", lang)},
-          "url": DOMAIN + home_path(lang), "description": " ".join(paras[:2])}
-    if cov:
-        ld["image"] = DOMAIN + cov
-    same = [u for u in bl.values() if u.startswith("http")]
-    if same:
-        ld["sameAs"] = same
-    page = head(lang, f'{bk["title"]} | {SITE["author"]}', paras[0] + " " + paras[1], home_path(lang), alts, "book", ld)
+    ld = book_ld(lang)
+    page = head(lang, seo(lang, "home_title", f'{bk["title"]} | {SITE["author"]}'), seo(lang, "home_desc", paras[0]),
+                home_path(lang), alts, "book", ld)
     page += header(lang, alts, "book")
     page += "<main>"
     if hero:
@@ -283,8 +339,17 @@ def author_page(lang):
     alts = page_alts("author")
     photo = find_image("", "author")
     body = "".join(f"<p>{e(p)}</p>" for p in a["paras"])
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": SITE["author"], "url": DOMAIN + page_path("author", lang)}
-    page = head(lang, f'{a["title"]} | {SITE["author"]}', " ".join(a["paras"][:2]), page_path("author", lang), alts, "profile", ld)
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": SITE["author"], "jobTitle": "Author",
+          "url": DOMAIN + page_path("author", lang), "birthPlace": {"@type": "Place", "name": "Turin, Italy"},
+          "homeLocation": {"@type": "Place", "name": "Bavaria, Germany"}, "alumniOf": "Politecnico di Torino",
+          "knowsAbout": ["Ancient Rome", "Julio-Claudian dynasty", "Historical fiction"]}
+    if photo:
+        ld["image"] = DOMAIN + photo
+    links = [u for u in BOOK_META.get("author_links", []) if u.startswith("http")]
+    if links:
+        ld["sameAs"] = links
+    page = head(lang, seo(lang, "author_title", f'{a["title"]} | {SITE["author"]}'),
+                seo(lang, "author_desc", a["paras"][0]), page_path("author", lang), alts, "profile", ld)
     page += header(lang, alts, "author")
     pic = f'<img class="photo" src="{photo}" alt="{e(ui(lang, "authorPhoto"))}" width="800" height="1193">' if photo else ""
     page += f'<main><section class="wrap author">{pic}<div><h1>{e(SITE["author"])}</h1>{body}</div></section></main>'
@@ -298,7 +363,7 @@ def category_page(key, lang):
     intro = ui(lang, "catIntro")[key]
     items = sorted((a for a in ARTS if CAT_OF(a) == key), key=lambda a: not has_body(a, lang))  # finished articles first
     alts = page_alts(key)
-    page = head(lang, f"{name} | ALMOST", intro, page_path(key, lang), alts)
+    page = head(lang, f'{seo(lang, "cats", {}).get(key, name)} | ALMOST', intro, page_path(key, lang), alts)
     page += header(lang, alts, key)
     page += (f'<main class="wrap listing"><h1>{e(name)}</h1><p class="lead">{e(intro)}</p>'
              f'<div class="cards">{"".join(card(a, lang) for a in items)}</div></main>')
@@ -315,7 +380,7 @@ def facts_page(lang):
         f'<span class="vd" style="background:{vcol.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
         f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p></div>' for x in FACTS)
     t = ui(lang, "fcT")
-    page = head(lang, f"{t} | ALMOST", t, page_path("facts", lang), alts)
+    page = head(lang, f'{seo(lang, "cats", {}).get("facts", t)} | ALMOST', seo(lang, "facts_desc", t), page_path("facts", lang), alts)
     page += header(lang, alts, "facts")
     page += f'<main class="wrap listing"><h1>{e(t)}</h1><div class="fg">{cards}</div></main>'
     page += promo(lang)
@@ -329,7 +394,7 @@ def ask_page(lang):
         f'<div class="short"><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
         f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
         f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3></div>' for i, s in enumerate(SHORTS))
-    page = head(lang, f'{ui(lang, "nAsk")} | ALMOST', ui(lang, "askP"), page_path("ask", lang), alts)
+    page = head(lang, f'{seo(lang, "cats", {}).get("ask", ui(lang, "nAsk"))} | ALMOST', ui(lang, "askP")[:155].rsplit(" ", 1)[0], page_path("ask", lang), alts)
     page += header(lang, alts, "ask")
     page += f"""<main>
 <section id="clio"><div class="wrap">
@@ -371,7 +436,15 @@ def article(a, lang):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": t["title"], "description": t["excerpt"],
           "inLanguage": lang, "url": url, "mainEntityOfPage": url,
           "author": {"@type": "Person", "name": SITE["author"]},
-          "publisher": {"@type": "Person", "name": SITE["author"]}}
+          "publisher": {"@type": "Person", "name": SITE["author"]},
+          "about": {"@type": "Place", "name": "Ancient Rome"}}
+    if full:
+        first, changed = page_dates("text:" + art_path(a, lang), t.get("body", "") + t["title"] + t["excerpt"])
+        ld.update(datePublished=first, dateModified=changed)
+        if t.get("sources"):
+            ld["citation"] = t["sources"]
+    if share_image("articles", a["id"]):
+        ld["image"] = DOMAIN + share_image("articles", a["id"])
     body = t["body"].replace("[[compare]]", compare_html(a, lang)) if full else f'<p class="stub">{e(ui(lang, "stub"))}</p>'
     src = f'<p class="src"><b>{e(ui(lang, "src"))}:</b> {e(t["sources"])}</p>' if full and t.get("sources") else ""
     c = CREDITS.get(a["id"], {})
@@ -380,7 +453,7 @@ def article(a, lang):
     rel = [x for x in ARTS if CAT_OF(x) == CAT_OF(a) and x["id"] != a["id"]]
     related = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in rel)
     page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full,
-                image=find_image("articles", a["id"]))
+                image=share_image("articles", a["id"]))
     page += header(lang, alts, CAT_OF(a))
     page += f"""<main class="wrap article">
 <article class="in">
@@ -410,13 +483,32 @@ def not_found():
     return page
 
 
+PAGE_DATES = {}
+
+
+def llms_txt():
+    """A plain summary of the site for AI systems (llms.txt)."""
+    out = ["# ALMOST · Cristiano Borrelli", "",
+           "> Author site of Cristiano Borrelli and his historical novel series ALMOST (Italian: QUASI), about Antonia Caenis, "
+           "secretary of Antonia Minor and companion of the emperor Vespasian, in Rome AD 31-75. Articles on Ancient Rome cite their ancient sources.", ""]
+    for l in LANGS:
+        out.append(f"## {l.upper()}")
+        out.append(f"- [{PAGES['book'][l]['title']}]({DOMAIN}{home_path(l)}): {seo(l, 'home_desc')}")
+        out.append(f"- [{seo(l, 'author_title')}]({DOMAIN}{page_path('author', l)}): {seo(l, 'author_desc')}")
+        for a in ARTS:
+            if has_body(a, l):
+                out.append(f"- [{a[l]['title']}]({DOMAIN}{art_path(a, l)}): {a[l]['excerpt']}")
+        out.append("")
+    return "\n".join(out)
+
+
 def sitemap():
     rows = []
 
     def entry(paths):
         for l, p in paths.items():
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{DOMAIN}{v}"/>' for k, v in paths.items())
-            rows.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
+            rows.append(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{PAGE_DATES.get(p, TODAY)}</lastmod>{alts}</url>")
 
     entry({l: home_path(l) for l in LANGS})
     for k in SLUGS:
@@ -450,7 +542,11 @@ def main():
         for a in ARTS:
             pages[art_path(a, l)] = article(a, l)
     pages["/404.html"] = not_found()
+    for path, text in pages.items():
+        if path.endswith("/"):
+            PAGE_DATES[path] = page_dates(path, re.sub(r'"date(Published|Modified)": "[^"]*"', "", text))[1]
     pages["/sitemap.xml"] = sitemap()
+    pages["/llms.txt"] = llms_txt()
     # Only now remove old language folders (so deleted articles disappear) and write.
     for l in LANGS:
         d = ROOT / l
@@ -458,7 +554,8 @@ def main():
             shutil.rmtree(d)
     for path, text in pages.items():
         write(path, text)
-    n = len(pages) - 2
+    _LM_FILE.write_text(json.dumps(LASTMOD, indent=1, sort_keys=True), encoding="utf-8")
+    n = len(pages) - 3
     indexed = sum(1 for a in ARTS for l in LANGS if has_body(a, l)) + len(LANGS) * (1 + len(SLUGS))
     print(f"Built {n} pages ({indexed} in the sitemap, the rest marked noindex until their text is written).")
 
