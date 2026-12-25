@@ -20,9 +20,9 @@
   "hash": "24173e5a997119cf"
  },
  "/de/antonia-minor-die-mutter-die-einen-titel/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "7cacf159f4b8f5db"
+  "hash": "2d0b24e465fd689c"
  },
  "/de/autor/": {
   "date": "2026-12-25",
@@ -72,7 +72,7 @@
  "/de/frauen-roms/": {
   "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "6915066aec5a9257"
+  "hash": "d9a79aef6e440582"
  },
  "/de/gruene-blaue-rote-und-weisse/": {
   "date": "2026-12-24",
@@ -120,9 +120,9 @@
   "hash": "890f9492d06c6d76"
  },
  "/en/antonia-minor-the-mother-who-refused/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "dfc2c9d69f6e7839"
+  "hash": "c06c09d2ae077387"
  },
  "/en/ask-the-archeologist/": {
   "date": "2026-12-24",
@@ -207,7 +207,7 @@
  "/en/women-of-rome/": {
   "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "65ffc1588ef0f9ab"
+  "hash": "b16d9a29b9b9bd6e"
  },
  "/it/": {
   "date": "2026-12-25",
@@ -220,9 +220,9 @@
   "hash": "9633f2037c6c1fce"
  },
  "/it/antonia-minore-la-madre-che-rifiuto/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "95f17a408027447d"
+  "hash": "401fdf85f927e2cb"
  },
  "/it/autore/": {
   "date": "2026-12-25",
@@ -252,7 +252,7 @@
  "/it/donne-di-roma/": {
   "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "fd5f6e237a789c47"
+  "hash": "ad40d1f1a8e11f0c"
  },
  "/it/i-castra-praetoria-la-fortezza-di-seiano/": {
   "date": "2026-12-24",
@@ -314,6 +314,11 @@
   "first": "2026-12-24",
   "hash": "5cd87e43143ef1bc"
  },
+ "text:/de/antonia-minor-die-mutter-die-einen-titel/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "cf2e1034bf041ba2"
+ },
  "text:/de/der-lange-brief-der-sejan-vernichtete/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -349,6 +354,11 @@
   "first": "2026-12-20",
   "hash": "eae824371b362c00"
  },
+ "text:/en/antonia-minor-the-mother-who-refused/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "c09c52583f36f61c"
+ },
  "text:/en/livilla-and-sejanus-a-poisoning-revealed/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -373,6 +383,11 @@
   "date": "2026-12-20",
   "first": "2026-12-20",
   "hash": "3f4424074264eac5"
+ },
+ "text:/it/antonia-minore-la-madre-che-rifiuto/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "6c1f3b906d639143"
  },
  "text:/it/la-donna-che-non-dimenticava-nulla/": {
   "date": "2026-12-20",
