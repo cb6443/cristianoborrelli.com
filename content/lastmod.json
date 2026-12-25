@@ -70,9 +70,9 @@
   "hash": "30b03255ee6f2e22"
  },
  "/de/frauen-roms/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "3a55f7573087fe45"
+  "hash": "6915066aec5a9257"
  },
  "/de/gruene-blaue-rote-und-weisse/": {
   "date": "2026-12-24",
@@ -85,9 +85,9 @@
   "hash": "6162bf4d4511a802"
  },
  "/de/livilla-und-sejan-eine-aufgedeckte-vergiftung/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "cbc8c3b528e30c66"
+  "hash": "f7d9dda56881d32b"
  },
  "/de/pallas-vom-freigelassenen-antonias-zum-schatzmeister/": {
   "date": "2026-12-24",
@@ -170,9 +170,9 @@
   "hash": "4ee2c9552867e736"
  },
  "/en/livilla-and-sejanus-a-poisoning-revealed/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "4389f3b5303b24fc"
+  "hash": "e3a5fdd0298c6194"
  },
  "/en/pallas-from-antonias-freedman-to-claudiuss-treasurer/": {
   "date": "2026-12-24",
@@ -205,9 +205,9 @@
   "hash": "ee2ce049afe91f3f"
  },
  "/en/women-of-rome/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "2ea264cb5aa38fdf"
+  "hash": "65ffc1588ef0f9ab"
  },
  "/it/": {
   "date": "2026-12-25",
@@ -250,9 +250,9 @@
   "hash": "68ae812780eae864"
  },
  "/it/donne-di-roma/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "c9d4b51b825a20f5"
+  "hash": "fd5f6e237a789c47"
  },
  "/it/i-castra-praetoria-la-fortezza-di-seiano/": {
   "date": "2026-12-24",
@@ -275,9 +275,9 @@
   "hash": "22e4536a3901b7b5"
  },
  "/it/livilla-e-seiano-un-avvelenamento-svelato/": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "first": "2026-12-24",
-  "hash": "c4d41f130be5a3ca"
+  "hash": "51eb616bcf638c65"
  },
  "/it/pallante-da-liberto-di-antonia-a-tesoriere/": {
   "date": "2026-12-24",
@@ -334,6 +334,11 @@
   "first": "2026-12-20",
   "hash": "66ae294202853b1c"
  },
+ "text:/de/livilla-und-sejan-eine-aufgedeckte-vergiftung/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "b724a38a23378e51"
+ },
  "text:/de/warum-tiberius-das-reich-von-einer-klippe/": {
   "date": "2026-12-20",
   "first": "2026-12-20",
@@ -343,6 +348,11 @@
   "date": "2026-12-20",
   "first": "2026-12-20",
   "hash": "eae824371b362c00"
+ },
+ "text:/en/livilla-and-sejanus-a-poisoning-revealed/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "2c8bb687c7694fd7"
  },
  "text:/en/the-long-letter-that-destroyed-sejanus/": {
   "date": "2026-12-25",
@@ -373,6 +383,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "d29fecbe2ce0c163"
+ },
+ "text:/it/livilla-e-seiano-un-avvelenamento-svelato/": {
+  "date": "2026-12-25",
+  "first": "2026-12-25",
+  "hash": "ae95cf8badf3533f"
  },
  "text:/it/perche-tiberio-governava-limpero-da-una-scogliera/": {
   "date": "2026-12-20",
