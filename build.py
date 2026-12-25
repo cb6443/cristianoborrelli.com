@@ -60,6 +60,7 @@ DEFAULT_UI = {
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
              "de": "Bald kannst du unsere Führerin Clio alles über Rom fragen. Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts."},
     "authorPhoto": {"en": "Cristiano Borrelli at the helm of a sailing boat", "it": "Cristiano Borrelli al timone di una barca a vela", "de": "Cristiano Borrelli am Steuer eines Segelboots"},
+    "followAmazon": {"en": "Follow me on Amazon", "it": "Seguimi su Amazon", "de": "Folgen Sie mir auf Amazon"},
     "heroAlt": {"en": "Panorama of ancient Rome", "it": "Panorama dell'antica Roma", "de": "Panorama des antiken Rom"},
     "bannerAlt": {"en": "Cristiano Borrelli, ALMOST: Antonia Caenis narrates the rise of Vespasian",
                   "it": "Cristiano Borrelli, QUASI: Antonia Caenis narra l'ascesa di Vespasiano",
@@ -362,7 +363,9 @@ def author_page(lang):
                 seo(lang, "author_desc", a["paras"][0]), page_path("author", lang), alts, "profile", ld)
     page += header(lang, alts, "author")
     pic = f'<img class="photo" src="{photo}" alt="{e(ui(lang, "authorPhoto"))}" width="800" height="1193">' if photo else ""
-    page += f'<main><section class="wrap author">{pic}<div><h1>{e(SITE["author"])}</h1>{body}</div></section></main>'
+    amz = next((u for u in links if "amazon." in u), "")
+    follow = f'<p class="follow"><a class="btn kindle" href="{e(amz)}" rel="noopener">{e(ui(lang, "followAmazon"))} →</a></p>' if amz else ""
+    page += f'<main><section class="wrap author">{pic}<div><h1>{e(SITE["author"])}</h1>{body}{follow}</div></section></main>'
     page += promo(lang)
     page += footer(lang)
     return page
