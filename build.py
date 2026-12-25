@@ -292,18 +292,28 @@ def book_ld(lang):
           "isPartOf": {"@type": "BookSeries", "name": "ALMOST"}}
     if big:
         ld["image"] = DOMAIN + big
-    if meta.get("date"):
-        ld["datePublished"] = meta["date"]
+    dates = [d for d in (meta.get("date_kindle"), meta.get("date_paperback"), meta.get("date")) if d]
+    if dates:
+        ld["datePublished"] = min(dates)
     if meta.get("pages"):
         ld["numberOfPages"] = int(meta["pages"])
     formats = []
-    for key, fmt, idk in (("kindle", "EBook", "asin_kindle"), ("paperback", "Paperback", "isbn_paperback")):
-        if bl[key].startswith("http"):
-            f = {"@type": "Book", "bookFormat": f"https://schema.org/{fmt}", "inLanguage": ed, "url": bl[key],
-                 "offers": {"@type": "Offer", "url": bl[key], "availability": "https://schema.org/InStock"}}
-            if meta.get(idk):
-                f["isbn" if fmt == "Paperback" else "identifier"] = meta[idk]
-            formats.append(f)
+    for key, fmt in (("kindle", "EBook"), ("paperback", "Paperback")):
+        if not bl[key].startswith("http"):
+            continue
+        f = {"@type": "Book", "bookFormat": f"https://schema.org/{fmt}", "inLanguage": ed, "url": bl[key],
+             "offers": {"@type": "Offer", "url": bl[key], "availability": "https://schema.org/InStock"}}
+        asin = meta.get(f"asin_{key}")
+        if fmt == "Paperback":
+            if meta.get("isbn_paperback"):
+                f["isbn"] = meta["isbn_paperback"].replace("-", "")
+            if meta.get("pages"):
+                f["numberOfPages"] = int(meta["pages"])
+        if asin:
+            f["identifier"] = {"@type": "PropertyValue", "propertyID": "ASIN", "value": asin}
+        if meta.get(f"date_{key}"):
+            f["datePublished"] = meta[f"date_{key}"]
+        formats.append(f)
     if formats:
         ld["workExample"] = formats
     return ld

@@ -125,18 +125,22 @@
   }
  },
  "book_meta": {
-  "_help": "Fill in what you know; empty fields are left out. Dates as YYYY-MM-DD. author_links: your Amazon author page, Goodreads, YouTube, Instagram...",
+  "_help": "Book facts for Google. Empty fields are left out. Dates as YYYY-MM-DD. author_links: Amazon author page, Goodreads, YouTube...",
   "en": {
-   "isbn_paperback": "",
-   "asin_kindle": "",
-   "date": "",
-   "pages": ""
+   "asin_kindle": "B0H971D7WW",
+   "date_kindle": "2026-07-16",
+   "isbn_paperback": "9798189415210",
+   "asin_paperback": "B0HBT2BQ31",
+   "date_paperback": "2026-07-27",
+   "pages": "515"
   },
   "it": {
-   "isbn_paperback": "",
-   "asin_kindle": "",
-   "date": "",
-   "pages": ""
+   "asin_kindle": "B0HGBZ32CV",
+   "date_kindle": "2026-08-24",
+   "isbn_paperback": "9798194690688",
+   "asin_paperback": "B0HGDS5XW5",
+   "date_paperback": "2026-08-25",
+   "pages": "515"
   },
   "author_links": []
  }
