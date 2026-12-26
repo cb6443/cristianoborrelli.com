@@ -29,6 +29,11 @@
   "first": "2026-12-24",
   "hash": "b489a7d151e16382"
  },
+ "/de/baute-vespasian-die-arena-von-pula-fuer-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "b8e943e5b57d7be8"
+ },
  "/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
@@ -55,9 +60,9 @@
   "hash": "730655a253cdab77"
  },
  "/de/faktenchecks/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "d7e056149f7f7e7b"
+  "hash": "c674c0ccc35151a7"
  },
  "/de/fast-eine-ehefrau-warum-vespasian-caenis-nicht/": {
   "date": "2026-12-26",
@@ -144,15 +149,20 @@
   "first": "2026-12-24",
   "hash": "451dd0aa3c3b9bd2"
  },
+ "/en/did-vespasian-build-pulas-arena-for-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "d49c337deccd3ce4"
+ },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
   "hash": "a490642afe004fd2"
  },
  "/en/fact-checks/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "f55f4fa7d87cc931"
+  "hash": "81348219c13ada80"
  },
  "/en/fast-food-in-the-subura/": {
   "date": "2026-12-26",
@@ -300,9 +310,14 @@
   "hash": "0adc2ab8caa5d98c"
  },
  "/it/verifiche/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "1e17aa78e2632bf3"
+  "hash": "7f60b06485d66267"
+ },
+ "/it/vespasiano-costrui-larena-di-pola-per-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "68ed00ad721559d5"
  },
  "/it/visitare-villa-jovis-oggi/": {
   "date": "2026-12-24",
@@ -323,6 +338,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "cf2e1034bf041ba2"
+ },
+ "text:/de/baute-vespasian-die-arena-von-pula-fuer-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "de4d3ad2b65102ae"
  },
  "text:/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
   "date": "2026-12-26",
@@ -403,6 +423,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "06de5331051a2a37"
+ },
+ "text:/en/did-vespasian-build-pulas-arena-for-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "92c58355281a8d6d"
  },
  "text:/en/fast-food-in-the-subura/": {
   "date": "2026-12-26",
@@ -518,6 +543,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "9454349406cef89c"
+ },
+ "text:/it/vespasiano-costrui-larena-di-pola-per-caenis/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "c9b8469091029994"
  },
  "text:/it/visitare-villa-jovis-oggi/": {
   "date": "2026-12-22",

@@ -173,3 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 .body a{color:var(--redt);text-decoration:underline;text-underline-offset:3px}
 .follow{margin-top:22px}
 .body blockquote{margin:24px 0;padding:16px 22px;border-left:4px solid var(--gold);background:var(--panel);font-size:19px;line-height:1.5}
+a.fc{color:inherit;text-decoration:none;transition:border-color .2s}
+a.fc:hover{border-color:var(--red)}
+.fc .more{font-weight:700;color:var(--red);font-size:15px}
+.article .vd{display:inline-block;margin-bottom:10px}

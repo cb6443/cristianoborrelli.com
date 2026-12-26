@@ -29,6 +29,19 @@ for _a in ARTS:
             elif not _k.startswith("_"):
                 _a[_k] = _v
 
+# A fact check can have a full text too, in content/articles/<id>.json (same format as articles,
+# plus a "slug" for each language). It then gets its own page, linked from its card.
+for _x in FACTS:
+    _f = C / "articles" / f"{_x['id']}.json"
+    if _f.exists():
+        _d = json.loads(_f.read_text(encoding="utf-8"))
+        _a = {"id": _x["id"], "category": "facts", "motif": _x["motif"], "verdict": _x["verdict"],
+              "imgdir": "facts", "pal": "fact", "minutes": _d.get("minutes", 5)}
+        for _l in LANGS:
+            _a[_l] = {"title": _x[_l]["title"], "excerpt": _x[_l]["text"], **_d.get(_l, {})}
+        ARTS.append(_a)
+        _x["article"] = _a
+
 _cr = C / "credits.json"
 CREDITS = json.loads(_cr.read_text(encoding="utf-8")) if _cr.is_file() else {}
 PAL = SITE["palette"]
@@ -60,6 +73,7 @@ DEFAULT_UI = {
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
              "de": "Bald kannst du unsere Führerin Clio alles über Rom fragen. Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts."},
     "authorPhoto": {"en": "Cristiano Borrelli at the helm of a sailing boat", "it": "Cristiano Borrelli al timone di una barca a vela", "de": "Cristiano Borrelli am Steuer eines Segelboots"},
+    "readMore": {"en": "Read the full check", "it": "Leggi la verifica completa", "de": "Den ganzen Faktencheck lesen"},
     "followAmazon": {"en": "Follow me on Amazon", "it": "Seguimi su Amazon", "de": "Folgen Sie mir auf Amazon"},
     "heroAlt": {"en": "Panorama of ancient Rome", "it": "Panorama dell'antica Roma", "de": "Panorama des antiken Rom"},
     "bannerAlt": {"en": "Cristiano Borrelli, ALMOST: Antonia Caenis narrates the rise of Vespasian",
@@ -121,6 +135,10 @@ NAV_CATS = ["women", "power", "life"]
 CAT_OF = lambda a: "life" if a["category"] == "places" else a["category"]
 
 
+def cat_name(key, lang):
+    return ui(lang, "nFacts") if key == "facts" else ui(lang, "navCats")[key]
+
+
 def page_path(key, lang):
     return f"/{lang}/{SLUGS[key][lang]}/"
 
@@ -166,7 +184,7 @@ def thumb(motif, pal, uid, img=None, alt="", eager=False):
 
 def art_img(a, lang, uid, eager=False):
     alt = a[lang].get("image_alt") or a[lang]["title"]
-    return thumb(a["motif"], a["category"], uid, find_image("articles", a["id"]), alt, eager)
+    return thumb(a["motif"], a.get("pal", a["category"]), uid, find_image(a.get("imgdir", "articles"), a["id"]), alt, eager)
 
 
 # ---------- shared parts ----------
@@ -385,13 +403,22 @@ def category_page(key, lang):
     return page
 
 
+VCOL = {"legend": "#a3241a", "unc": "#9a6a12", "unp": "#4a3d6a"}
+
+
+def fact_card(x, lang):
+    a = x.get("article")
+    full = a is not None and has_body(a, lang)
+    tag, href = ("a", f' href="{art_path(a, lang)}"') if full else ("div", "")
+    more = f'<span class="more">{e(ui(lang, "readMore"))} →</span>' if full else ""
+    return (f'<{tag} class="fc"{href}><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"], find_image("facts", x["id"]), x[lang]["title"])}</span>'
+            f'<span class="vd" style="background:{VCOL.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
+            f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p>{more}</{tag}>')
+
+
 def facts_page(lang):
     alts = page_alts("facts")
-    vcol = {"legend": "#a3241a", "unc": "#9a6a12", "unp": "#4a3d6a"}
-    cards = "".join(
-        f'<div class="fc"><span class="thumb">{thumb(x["motif"], "fact", "f" + x["id"], find_image("facts", x["id"]), x[lang]["title"])}</span>'
-        f'<span class="vd" style="background:{vcol.get(x["verdict"], "#444")}">{e(ui(lang, "v")[x["verdict"]])}</span>'
-        f'<h3>{e(x[lang]["title"])}</h3><p>{e(x[lang]["text"])}</p></div>' for x in FACTS)
+    cards = "".join(fact_card(x, lang) for x in FACTS)
     t = ui(lang, "fcT")
     page = head(lang, f'{seo(lang, "cats", {}).get("facts", t)} | ALMOST', seo(lang, "facts_desc", t), page_path("facts", lang), alts)
     page += header(lang, alts, "facts")
@@ -456,30 +483,32 @@ def article(a, lang):
         ld.update(datePublished=first, dateModified=changed)
         if t.get("sources"):
             ld["citation"] = t["sources"]
-    if share_image("articles", a["id"]):
-        ld["image"] = DOMAIN + share_image("articles", a["id"])
+    if share_image(a.get("imgdir", "articles"), a["id"]):
+        ld["image"] = DOMAIN + share_image(a.get("imgdir", "articles"), a["id"])
     body = t["body"].replace("[[compare]]", compare_html(a, lang)) if full else f'<p class="stub">{e(ui(lang, "stub"))}</p>'
     src = f'<p class="src"><b>{e(ui(lang, "src"))}:</b> {e(t["sources"])}</p>' if full and t.get("sources") else ""
     c = CREDITS.get(a["id"], {})
     ctext = c.get(lang) or c.get("en") if isinstance(c, dict) else ""
-    credit = f'<p class="credit">{e(ctext)}</p>' if ctext and find_image("articles", a["id"]) else ""
+    credit = f'<p class="credit">{e(ctext)}</p>' if ctext and find_image(a.get("imgdir", "articles"), a["id"]) else ""
+    verdict = (f'<span class="vd" style="background:{VCOL.get(a["verdict"], "#444")}">{e(ui(lang, "v")[a["verdict"]])}</span>'
+               if a.get("verdict") else "")
     rel = [x for x in ARTS if CAT_OF(x) == CAT_OF(a) and x["id"] != a["id"]]
     related = "".join(f'<li><a href="{art_path(x, lang)}">{e(x[lang]["title"])}</a></li>' for x in rel)
     page = head(lang, f'{t["title"]} | ALMOST', t["excerpt"], art_path(a, lang), alts, "article", ld, noindex=not full,
-                image=share_image("articles", a["id"]))
+                image=share_image(a.get("imgdir", "articles"), a["id"]))
     page += header(lang, alts, CAT_OF(a))
     page += f"""<main class="wrap article">
 <article class="in">
-  <a class="back" href="{page_path(CAT_OF(a), lang)}">← {e(ui(lang, "navCats")[CAT_OF(a)])}</a>
-  <p class="cat"><a href="{page_path(CAT_OF(a), lang)}">{e(ui(lang, "navCats")[CAT_OF(a)])}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
-  <h1>{e(t['title'])}</h1>
+  <a class="back" href="{page_path(CAT_OF(a), lang)}">← {e(cat_name(CAT_OF(a), lang))}</a>
+  <p class="cat"><a href="{page_path(CAT_OF(a), lang)}">{e(cat_name(CAT_OF(a), lang))}</a> · <span class="rt">{meta_line(a, lang)}</span></p>
+  {verdict}<h1>{e(t['title'])}</h1>
   <p class="standfirst">{e(t['excerpt'])}</p>
   <div class="thumb wide">{art_img(a, lang, 'a', eager=True)}</div>
   {credit}
   <div class="body">{body}</div>
   {src}
 </article>
-<aside class="in related"><h2>{e(ui(lang, "related"))} {e(ui(lang, "navCats")[CAT_OF(a)])}</h2><ul>{related}</ul></aside>
+<aside class="in related"><h2>{e(ui(lang, "related"))} {e(cat_name(CAT_OF(a), lang))}</h2><ul>{related}</ul></aside>
 </main>
 {promo(lang)}"""
     page += footer(lang)
