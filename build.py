@@ -92,7 +92,7 @@ def seo(lang, key, default=""):
 
 def share_image(folder, name):
     """A JPG for link previews (some apps do not show WebP), else the normal picture."""
-    return find_image("og", name) if folder == "articles" and find_image("og", name) else find_image(folder, name)
+    return find_image("og", name) or find_image(folder, name)
 
 
 # Page dates: a page's date changes only when its content changes (content/lastmod.json keeps the record).
