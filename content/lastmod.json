@@ -30,9 +30,9 @@
   "hash": "b489a7d151e16382"
  },
  "/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "4a4df1f685c31bba"
+  "hash": "9fd315f91b548344"
  },
  "/de/der-lange-brief-der-sejan-vernichtete/": {
   "date": "2026-12-25",
@@ -82,7 +82,7 @@
  "/de/kaiser-und-macht/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "ac50ac3e14d9fea8"
+  "hash": "a0550698f6f684c1"
  },
  "/de/livilla-und-sejan-eine-aufgedeckte-vergiftung/": {
   "date": "2026-12-25",
@@ -135,9 +135,9 @@
   "hash": "d631470c8d30a31c"
  },
  "/en/caligula-on-capri-a-young-heir/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "2cbad34730600a94"
+  "hash": "c24e81f26619f371"
  },
  "/en/daily-life/": {
   "date": "2026-12-24",
@@ -147,7 +147,7 @@
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "ebfd30be1ff20f50"
+  "hash": "a490642afe004fd2"
  },
  "/en/fact-checks/": {
   "date": "2026-12-24",
@@ -230,9 +230,9 @@
   "hash": "a771193a69d04ec8"
  },
  "/it/caligola-a-capri-un-giovane-erede-sorvegliato/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "ccd87f4f6d8dec00"
+  "hash": "ff50fc0432f47742"
  },
  "/it/chiedi-all-archeologo/": {
   "date": "2026-12-24",
@@ -262,7 +262,7 @@
  "/it/imperatori-e-potere/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "2399afd3e24414c7"
+  "hash": "6e3eecee8d649391"
  },
  "/it/la-donna-che-non-dimenticava-nulla/": {
   "date": "2026-12-26",
@@ -319,6 +319,11 @@
   "first": "2026-12-25",
   "hash": "cf2e1034bf041ba2"
  },
+ "text:/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "c95654c9fa0a06c3"
+ },
  "text:/de/der-lange-brief-der-sejan-vernichtete/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -364,6 +369,11 @@
   "first": "2026-12-25",
   "hash": "c09c52583f36f61c"
  },
+ "text:/en/caligula-on-capri-a-young-heir/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "06de5331051a2a37"
+ },
  "text:/en/livilla-and-sejanus-a-poisoning-revealed/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -398,6 +408,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "6c1f3b906d639143"
+ },
+ "text:/it/caligola-a-capri-un-giovane-erede-sorvegliato/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "e8ac47c583283b32"
  },
  "text:/it/la-donna-che-non-dimenticava-nulla/": {
   "date": "2026-12-26",
