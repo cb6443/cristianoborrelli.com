@@ -17,7 +17,7 @@
  "/de/alltag/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "9fdca6554d306ac2"
+  "hash": "dac978ac6e8ac50c"
  },
  "/de/antonia-minor-die-mutter-die-einen-titel/": {
   "date": "2026-12-25",
@@ -105,9 +105,9 @@
   "hash": "ab04b50ddb49d865"
  },
  "/de/wie-die-roemer-schrieben-wachstafeln-und-griffel/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "54e85816fe97fa36"
+  "hash": "a5c032747bd7fbe4"
  },
  "/en/alexandria-the-granary-of-rome/": {
   "date": "2026-12-26",
@@ -142,7 +142,7 @@
  "/en/daily-life/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "df8eba22b7e60b1e"
+  "hash": "e07c0b87b4fe0886"
  },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
@@ -165,9 +165,9 @@
   "hash": "4b32f70a4c09ebd0"
  },
  "/en/how-romans-wrote-wax-tablets/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "4ee2c9552867e736"
+  "hash": "a26a520018c724f2"
  },
  "/en/livilla-and-sejanus-a-poisoning-revealed/": {
   "date": "2026-12-25",
@@ -245,9 +245,9 @@
   "hash": "ebd8b3e09cc77efc"
  },
  "/it/come-scrivevano-i-romani-tavolette-di-cera/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "68ae812780eae864"
+  "hash": "610eaba936f4333b"
  },
  "/it/donne-di-roma/": {
   "date": "2026-12-26",
@@ -312,7 +312,7 @@
  "/it/vita-quotidiana/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "380e579fe37736cf"
+  "hash": "24c9e116a68c94cc"
  },
  "text:/de/alexandria-die-kornkammer-roms/": {
   "date": "2026-12-26",
@@ -369,6 +369,11 @@
   "first": "2026-12-20",
   "hash": "5d06145cf1e7afc8"
  },
+ "text:/de/wie-die-roemer-schrieben-wachstafeln-und-griffel/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "473596dc149a50de"
+ },
  "text:/en/alexandria-the-granary-of-rome/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
@@ -388,6 +393,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "06de5331051a2a37"
+ },
+ "text:/en/how-romans-wrote-wax-tablets/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "98981a3c6ca8313e"
  },
  "text:/en/livilla-and-sejanus-a-poisoning-revealed/": {
   "date": "2026-12-25",
@@ -438,6 +448,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "e8ac47c583283b32"
+ },
+ "text:/it/come-scrivevano-i-romani-tavolette-di-cera/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "ef8bd65a1cb9f065"
  },
  "text:/it/i-castra-praetoria-la-fortezza-di-seiano/": {
   "date": "2026-12-26",
