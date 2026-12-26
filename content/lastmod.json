@@ -32,7 +32,7 @@
  "/de/baute-vespasian-die-arena-von-pula-fuer-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "7abbab076667a701"
+  "hash": "c272557bf2d6ed72"
  },
  "/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
   "date": "2026-12-26",
@@ -62,7 +62,7 @@
  "/de/faktenchecks/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "7609bfea1dd559b3"
+  "hash": "2c6100702738cb98"
  },
  "/de/fast-eine-ehefrau-warum-vespasian-caenis-nicht/": {
   "date": "2026-12-26",
@@ -87,7 +87,7 @@
  "/de/hat-caenis-den-brief-wirklich-auswendig-gelernt/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "2dae797ed9aa055a"
+  "hash": "2e3e5b61c62d843b"
  },
  "/de/kaiser-und-macht/": {
   "date": "2026-12-26",
@@ -118,6 +118,11 @@
   "date": "2026-12-26",
   "first": "2026-12-24",
   "hash": "a5c032747bd7fbe4"
+ },
+ "/de/wurde-caenis-in-istrien-geboren/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "7b0e7f97b49540cf"
  },
  "/en/alexandria-the-granary-of-rome/": {
   "date": "2026-12-26",
@@ -157,12 +162,12 @@
  "/en/did-caenis-really-memorise-the-letter/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "e20e2dbb89989e36"
+  "hash": "c41fe6b9b37a75bd"
  },
  "/en/did-vespasian-build-pulas-arena-for-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "13d60240f0f5fb72"
+  "hash": "db4414b1e83cc9e8"
  },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
@@ -172,7 +177,7 @@
  "/en/fact-checks/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "f96a37ef00588eed"
+  "hash": "667aa05ff1df3302"
  },
  "/en/fast-food-in-the-subura/": {
   "date": "2026-12-26",
@@ -219,6 +224,11 @@
   "first": "2026-12-24",
   "hash": "c84b2b52ce5e00bb"
  },
+ "/en/was-caenis-born-in-istria/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "d9c13be6fd6186a9"
+ },
  "/en/why-tiberius-ruled-the-empire-from/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
@@ -249,10 +259,15 @@
   "first": "2026-12-24",
   "hash": "a771193a69d04ec8"
  },
+ "/it/caenis-era-nata-in-istria/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "0bbfdd0c63a3fe7b"
+ },
  "/it/caenis-memorizzo-davvero-la-lettera/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "99e4103d2b3ceea1"
+  "hash": "0c6225258ced7022"
  },
  "/it/caligola-a-capri-un-giovane-erede-sorvegliato/": {
   "date": "2026-12-26",
@@ -327,12 +342,12 @@
  "/it/verifiche/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "2318f92058a0bb68"
+  "hash": "4185bbf7d66803bf"
  },
  "/it/vespasiano-costrui-larena-di-pola-per-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "7ab85bf89b2c27c5"
+  "hash": "5b47db2bab9791cb"
  },
  "/it/visitare-villa-jovis-oggi/": {
   "date": "2026-12-24",
@@ -424,6 +439,11 @@
   "first": "2026-12-26",
   "hash": "473596dc149a50de"
  },
+ "text:/de/wurde-caenis-in-istrien-geboren/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "c9cc1cf686668c50"
+ },
  "text:/en/alexandria-the-granary-of-rome/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
@@ -499,6 +519,11 @@
   "first": "2026-12-22",
   "hash": "7cb047d0a5c62ccb"
  },
+ "text:/en/was-caenis-born-in-istria/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "f56dac545bb57310"
+ },
  "text:/en/why-tiberius-ruled-the-empire-from/": {
   "date": "2026-12-26",
   "first": "2026-12-20",
@@ -513,6 +538,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "6c1f3b906d639143"
+ },
+ "text:/it/caenis-era-nata-in-istria/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "ab8849f2fd0f35b3"
  },
  "text:/it/caenis-memorizzo-davvero-la-lettera/": {
   "date": "2026-12-26",

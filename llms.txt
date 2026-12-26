@@ -21,6 +21,7 @@
 - [Greens, Blues, Reds and Whites](https://cristianoborrelli.com/en/greens-blues-reds-and-whites/): The four chariot factions of the Circus Maximus divided Rome more fiercely than politics.
 - [Did Vespasian build Pula's arena for Caenis?](https://cristianoborrelli.com/en/did-vespasian-build-pulas-arena-for-caenis/): A 19th-century local story says so. Historians, including Robert Matijašić, reject it: no ancient source links the two.
 - [Did Caenis really memorise the letter?](https://cristianoborrelli.com/en/did-caenis-really-memorise-the-letter/): Only Cassius Dio says so, writing two centuries later. Josephus gives the letter to Pallas instead.
+- [Was Caenis born in Istria?](https://cristianoborrelli.com/en/was-caenis-born-in-istria/): The only clue is Suetonius saying she once returned from Istria. It proves a journey, not a birthplace.
 
 ## IT
 - [QUASI · Libro I: Un nome nuovo](https://cristianoborrelli.com/it/): QUASI, romanzo storico sull'antica Roma: 31 d.C., una schiava segretaria dalla memoria perfetta, una lettera contro Seiano e Vespasiano.
@@ -41,6 +42,7 @@
 - [Verdi, Azzurri, Rossi e Bianchi](https://cristianoborrelli.com/it/verdi-azzurri-rossi-e-bianchi/): Le quattro fazioni delle corse nel Circo Massimo dividevano Roma più della politica.
 - [Vespasiano costruì l'arena di Pola per Caenis?](https://cristianoborrelli.com/it/vespasiano-costrui-larena-di-pola-per-caenis/): Lo racconta una tradizione locale dell'Ottocento. Gli storici, tra cui Robert Matijašić, la respingono: nessuna fonte antica collega le due cose.
 - [Caenis memorizzò davvero la lettera?](https://cristianoborrelli.com/it/caenis-memorizzo-davvero-la-lettera/): Lo dice solo Cassio Dione, due secoli dopo. Giuseppe Flavio affida invece la lettera a Pallante.
+- [Caenis era nata in Istria?](https://cristianoborrelli.com/it/caenis-era-nata-in-istria/): L'unico indizio è Svetonio, che la dice di ritorno dall'Istria. Prova un viaggio, non un luogo di nascita.
 
 ## DE
 - [ALMOST · Buch I: A New Name](https://cristianoborrelli.com/de/): ALMOST, ein historischer Roman aus dem antiken Rom: 31 n. Chr., eine Sklavin mit perfektem Gedächtnis, ein Brief gegen Sejan und Vespasian.
@@ -61,3 +63,4 @@
 - [Grüne, Blaue, Rote und Weiße](https://cristianoborrelli.com/de/gruene-blaue-rote-und-weisse/): Die vier Wagenrenn-Parteien des Circus Maximus spalteten Rom heftiger als die Politik.
 - [Baute Vespasian die Arena von Pula für Caenis?](https://cristianoborrelli.com/de/baute-vespasian-die-arena-von-pula-fuer-caenis/): Das behauptet eine lokale Überlieferung des 19. Jahrhunderts. Historiker, darunter Robert Matijašić, lehnen sie ab: Keine antike Quelle verbindet beides.
 - [Hat Caenis den Brief wirklich auswendig gelernt?](https://cristianoborrelli.com/de/hat-caenis-den-brief-wirklich-auswendig-gelernt/): Das sagt nur Cassius Dio, zwei Jahrhunderte später. Josephus lässt stattdessen Pallas den Brief überbringen.
+- [Wurde Caenis in Istrien geboren?](https://cristianoborrelli.com/de/wurde-caenis-in-istrien-geboren/): Der einzige Hinweis ist Sueton, der sie aus Istrien zurückkehren lässt. Das belegt eine Reise, keinen Geburtsort.
