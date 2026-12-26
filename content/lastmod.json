@@ -15,9 +15,9 @@
   "hash": "439d729d86bac702"
  },
  "/de/alltag/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "24173e5a997119cf"
+  "hash": "299de2a17c5a6b72"
  },
  "/de/antonia-minor-die-mutter-die-einen-titel/": {
   "date": "2026-12-25",
@@ -40,9 +40,9 @@
   "hash": "4f89290403acaa0b"
  },
  "/de/die-castra-praetoria-sejans-festung-in-rom/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "08aa888b6b8fee7b"
+  "hash": "435f500578cc1e88"
  },
  "/de/die-frau-die-nichts-vergass/": {
   "date": "2026-12-26",
@@ -140,9 +140,9 @@
   "hash": "c24e81f26619f371"
  },
  "/en/daily-life/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "e16dfb37ff4bf151"
+  "hash": "195027081f3cff80"
  },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
@@ -180,9 +180,9 @@
   "hash": "e6e1b741c66904a3"
  },
  "/en/the-castra-praetoria-sejanuss-fortress-in-rome/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "607308312b190c6b"
+  "hash": "c8c19d3c1634c9df"
  },
  "/en/the-long-letter-that-destroyed-sejanus/": {
   "date": "2026-12-25",
@@ -255,9 +255,9 @@
   "hash": "e215e51d48ae5942"
  },
  "/it/i-castra-praetoria-la-fortezza-di-seiano/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "2d14c5ea5c20457a"
+  "hash": "0bd9bf83b2439901"
  },
  "/it/imperatori-e-potere/": {
   "date": "2026-12-26",
@@ -310,9 +310,9 @@
   "hash": "6af71fc2e62380ba"
  },
  "/it/vita-quotidiana/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "5cd87e43143ef1bc"
+  "hash": "19917b9e2a087c44"
  },
  "text:/de/antonia-minor-die-mutter-die-einen-titel/": {
   "date": "2026-12-25",
@@ -328,6 +328,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "53dd9fb34de1ed66"
+ },
+ "text:/de/die-castra-praetoria-sejans-festung-in-rom/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "dac94f4ce15fa522"
  },
  "text:/de/die-frau-die-nichts-vergass/": {
   "date": "2026-12-26",
@@ -384,6 +389,11 @@
   "first": "2026-12-26",
   "hash": "848e218d907853cc"
  },
+ "text:/en/the-castra-praetoria-sejanuss-fortress-in-rome/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "ca2508fef2af1a0b"
+ },
  "text:/en/the-long-letter-that-destroyed-sejanus/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -413,6 +423,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "e8ac47c583283b32"
+ },
+ "text:/it/i-castra-praetoria-la-fortezza-di-seiano/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "6ec1de043b53a692"
  },
  "text:/it/la-donna-che-non-dimenticava-nulla/": {
   "date": "2026-12-26",
