@@ -17,7 +17,7 @@
  "/de/alltag/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "dac978ac6e8ac50c"
+  "hash": "9d06f8c567ce6c4a"
  },
  "/de/antonia-minor-die-mutter-die-einen-titel/": {
   "date": "2026-12-25",
@@ -95,9 +95,9 @@
   "hash": "5137ced7041284ea"
  },
  "/de/schnelles-essen-in-der-subura/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "4bb88b37e69e28bc"
+  "hash": "55cc245893a60057"
  },
  "/de/warum-tiberius-das-reich-von-einer-klippe/": {
   "date": "2026-12-26",
@@ -142,7 +142,7 @@
  "/en/daily-life/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "e07c0b87b4fe0886"
+  "hash": "45a691b99b88d3b5"
  },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
@@ -155,9 +155,9 @@
   "hash": "f55f4fa7d87cc931"
  },
  "/en/fast-food-in-the-subura/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "bbdc0f3fbe1b9db6"
+  "hash": "65e0ac1280ba0aa0"
  },
  "/en/greens-blues-reds-and-whites/": {
   "date": "2026-12-24",
@@ -240,9 +240,9 @@
   "hash": "4c0b18359dd7e0e1"
  },
  "/it/cibo-di-strada-nella-subura/": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "ebd8b3e09cc77efc"
+  "hash": "7c9a5347d423063f"
  },
  "/it/come-scrivevano-i-romani-tavolette-di-cera/": {
   "date": "2026-12-26",
@@ -312,7 +312,7 @@
  "/it/vita-quotidiana/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "24c9e116a68c94cc"
+  "hash": "85a3c18c468280b7"
  },
  "text:/de/alexandria-die-kornkammer-roms/": {
   "date": "2026-12-26",
@@ -364,6 +364,11 @@
   "first": "2026-12-26",
   "hash": "3b525b244357fdc2"
  },
+ "text:/de/schnelles-essen-in-der-subura/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "35f8a4ebb16f81fb"
+ },
  "text:/de/warum-tiberius-das-reich-von-einer-klippe/": {
   "date": "2026-12-26",
   "first": "2026-12-20",
@@ -393,6 +398,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "06de5331051a2a37"
+ },
+ "text:/en/fast-food-in-the-subura/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "46e23f5d1f2eedca"
  },
  "text:/en/how-romans-wrote-wax-tablets/": {
   "date": "2026-12-26",
@@ -448,6 +458,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "e8ac47c583283b32"
+ },
+ "text:/it/cibo-di-strada-nella-subura/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "a57a8d55a5d2c461"
  },
  "text:/it/come-scrivevano-i-romani-tavolette-di-cera/": {
   "date": "2026-12-26",
