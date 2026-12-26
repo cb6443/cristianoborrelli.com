@@ -172,3 +172,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 @media(max-width:640px){.compare{grid-template-columns:1fr}}
 .body a{color:var(--redt);text-decoration:underline;text-underline-offset:3px}
 .follow{margin-top:22px}
+.body blockquote{margin:24px 0;padding:16px 22px;border-left:4px solid var(--gold);background:var(--panel);font-size:19px;line-height:1.5}
