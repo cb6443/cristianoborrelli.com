@@ -32,7 +32,7 @@
  "/de/baute-vespasian-die-arena-von-pula-fuer-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "75cb9c19859dce48"
+  "hash": "7abbab076667a701"
  },
  "/de/caligula-auf-capri-ein-beobachteter-junger-erbe/": {
   "date": "2026-12-26",
@@ -62,7 +62,7 @@
  "/de/faktenchecks/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "8c635504e6895409"
+  "hash": "a5d50d3ec8848b27"
  },
  "/de/fast-eine-ehefrau-warum-vespasian-caenis-nicht/": {
   "date": "2026-12-26",
@@ -83,6 +83,11 @@
   "date": "2026-12-26",
   "first": "2026-12-24",
   "hash": "624a5397d4c1c87d"
+ },
+ "/de/hat-caenis-den-brief-wirklich-auswendig-gelernt/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "9a44f97edcd5f10e"
  },
  "/de/kaiser-und-macht/": {
   "date": "2026-12-26",
@@ -149,10 +154,15 @@
   "first": "2026-12-24",
   "hash": "451dd0aa3c3b9bd2"
  },
+ "/en/did-caenis-really-memorise-the-letter/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "658dac904ee83692"
+ },
  "/en/did-vespasian-build-pulas-arena-for-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "8242467498e36ca6"
+  "hash": "13d60240f0f5fb72"
  },
  "/en/emperors-and-power/": {
   "date": "2026-12-26",
@@ -162,7 +172,7 @@
  "/en/fact-checks/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "f9d8c2920b464c4a"
+  "hash": "6419f1d331fae978"
  },
  "/en/fast-food-in-the-subura/": {
   "date": "2026-12-26",
@@ -239,6 +249,11 @@
   "first": "2026-12-24",
   "hash": "a771193a69d04ec8"
  },
+ "/it/caenis-memorizzo-davvero-la-lettera/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "c6abad67b88b44fc"
+ },
  "/it/caligola-a-capri-un-giovane-erede-sorvegliato/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
@@ -312,12 +327,12 @@
  "/it/verifiche/": {
   "date": "2026-12-26",
   "first": "2026-12-24",
-  "hash": "84f618eb3f97c988"
+  "hash": "e4d9788ae3f529b2"
  },
  "/it/vespasiano-costrui-larena-di-pola-per-caenis/": {
   "date": "2026-12-26",
   "first": "2026-12-26",
-  "hash": "473cdb580f1aa21a"
+  "hash": "7ab85bf89b2c27c5"
  },
  "/it/visitare-villa-jovis-oggi/": {
   "date": "2026-12-24",
@@ -379,6 +394,11 @@
   "first": "2026-12-26",
   "hash": "5a246877308c52b2"
  },
+ "text:/de/hat-caenis-den-brief-wirklich-auswendig-gelernt/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "ec7b99bd85c8b2b7"
+ },
  "text:/de/livilla-und-sejan-eine-aufgedeckte-vergiftung/": {
   "date": "2026-12-25",
   "first": "2026-12-25",
@@ -423,6 +443,11 @@
   "date": "2026-12-26",
   "first": "2026-12-26",
   "hash": "06de5331051a2a37"
+ },
+ "text:/en/did-caenis-really-memorise-the-letter/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "290571420048a77f"
  },
  "text:/en/did-vespasian-build-pulas-arena-for-caenis/": {
   "date": "2026-12-26",
@@ -488,6 +513,11 @@
   "date": "2026-12-25",
   "first": "2026-12-25",
   "hash": "6c1f3b906d639143"
+ },
+ "text:/it/caenis-memorizzo-davvero-la-lettera/": {
+  "date": "2026-12-26",
+  "first": "2026-12-26",
+  "hash": "9f689e62119c9fa5"
  },
  "text:/it/caligola-a-capri-un-giovane-erede-sorvegliato/": {
   "date": "2026-12-26",
