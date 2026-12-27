@@ -73,6 +73,8 @@ DEFAULT_UI = {
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
              "de": "Bald kannst du unsere Führerin Clio alles über Rom fragen. Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts."},
     "authorPhoto": {"en": "Cristiano Borrelli at the helm of a sailing boat", "it": "Cristiano Borrelli al timone di una barca a vela", "de": "Cristiano Borrelli am Steuer eines Segelboots"},
+    "inLang": {"en": {"it": "In Italian", "de": "In German"}, "it": {"en": "In inglese", "de": "In tedesco"},
+               "de": {"en": "Auf Englisch", "it": "Auf Italienisch"}},
     "readMore": {"en": "Read the full check", "it": "Leggi la verifica completa", "de": "Den ganzen Faktencheck lesen"},
     "followAmazon": {"en": "Follow me on Amazon", "it": "Seguimi su Amazon", "de": "Folgen Sie mir auf Amazon"},
     "heroAlt": {"en": "Panorama of ancient Rome", "it": "Panorama dell'antica Roma", "de": "Panorama des antiken Rom"},
@@ -430,10 +432,15 @@ def facts_page(lang):
 
 def ask_page(lang):
     alts = page_alts("ask")
-    reel = "".join(
-        f'<div class="short"><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
-        f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
-        f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3></div>' for i, s in enumerate(SHORTS))
+    def short(i, s):
+        # A Short with a "url" links to YouTube; "lang" marks a video in another language.
+        tag, href = ("a", f' href="{e(s["url"])}" target="_blank" rel="noopener"') if s.get("url") else ("div", "")
+        vl = s.get("lang")
+        note = f'<span class="sl">{e(ui(lang, "inLang")[vl])}</span>' if vl and vl != lang else ""
+        return (f'<{tag} class="short"{href}><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
+                f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
+                f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3>{note}</{tag}>')
+    reel = "".join(short(i, s) for i, s in enumerate(SHORTS))
     page = head(lang, f'{seo(lang, "cats", {}).get("ask", ui(lang, "nAsk"))} | ALMOST', ui(lang, "askP")[:155].rsplit(" ", 1)[0], page_path("ask", lang), alts)
     page += header(lang, alts, "ask")
     page += f"""<main>
