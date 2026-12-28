@@ -55,7 +55,7 @@ e = lambda s: html.escape(str(s), quote=True)
 DEFAULT_UI = {
     "nBook": {"en": "The Book", "it": "Il libro", "de": "Das Buch"},
     "nAuthor": {"en": "The Author", "it": "L'autore", "de": "Der Autor"},
-    "nAsk": {"en": "Ask the Archeologist", "it": "Chiedi all'archeologo", "de": "Frag den Archäologen"},
+    "nAsk": {"en": "Ask the Archeologist", "it": "Chiedi all'archeologa", "de": "Frag die Archäologin"},
     "navCats": {"en": {"women": "Women of Rome", "power": "Emperors & Power", "life": "Daily Life"},
                 "it": {"women": "Donne di Roma", "power": "Imperatori e potere", "life": "Vita quotidiana"},
                 "de": {"women": "Frauen Roms", "power": "Kaiser & Macht", "life": "Alltag"}},
@@ -68,7 +68,7 @@ DEFAULT_UI = {
                  "de": {"women": "Die Frauen hinter den Kaisern: was die Quellen sagen, wo sie schweigen und was Historiker seitdem vermuten.",
                         "power": "Tiberius, Sejan, Caligula, Claudius und Vespasian: Macht in Rom von 31 bis 75 n. Chr.",
                         "life": "Wie einfache Römer lebten, aßen, schrieben und reisten, und die Orte, an denen die Geschichte spielt."}},
-    "askT": {"en": "Ask the Archeologist: coming soon", "it": "Chiedi all'archeologo: in arrivo", "de": "Frag den Archäologen: demnächst"},
+    "askT": {"en": "Ask the Archeologist: coming soon", "it": "Chiedi all'archeologa: in arrivo", "de": "Frag die Archäologin: demnächst"},
     "askP": {"en": "Soon you will be able to ask our guide Clio anything about Rome. She answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess. Until then, watch the Shorts.",
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
              "de": "Bald kannst du unsere Führerin Clio alles über Rom fragen. Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Bis dahin: die Shorts."},
