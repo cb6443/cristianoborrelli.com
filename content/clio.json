@@ -1,7 +1,7 @@
 {
  "_help": "Live Clio on the 'Ask the Archeologist' page. Keep enabled=false until the launch checklist is done. The site key is public (Turnstile).",
- "enabled": false,
+ "enabled": true,
  "gatekeeper": "https://clio-gatekeeper.cristianoborrelli.workers.dev",
- "turnstileSiteKey": "PASTE-TURNSTILE-SITE-KEY",
+ "turnstileSiteKey": "0x4AAAAAAHHYgRBKUiQZ0Ji2",
  "privacy": {"en": "", "it": "", "de": ""}
 }
