@@ -1,3 +1,10 @@
+/* Fonts are served from this site (no Google Fonts): SIL Open Font License, see assets/fonts */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#f8f1e0,#141010);--ink:light-dark(#191312,#f1e9e2);--soft:light-dark(#615550,#bdaea4);--red:#8e1f17;--redt:light-dark(#8e1f17,#ef8f82);--gold:#d9a441;--line:light-dark(#e2d6bf,#352a26);--panel:light-dark(#efe6d1,#1d1716)}
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#f8f1e0;--ink:#191312;--soft:#615550;--redt:#8e1f17;--line:#e2d6bf;--panel:#efe6d1}}
 *{box-sizing:border-box;min-width:0}
@@ -180,3 +187,24 @@ a.fc:hover{border-color:var(--red)}
 a.short{color:inherit;text-decoration:none;display:block}
 a.short:hover h3{color:var(--red)}
 .short .sl{display:inline-block;margin-top:4px;font-size:13px;color:var(--muted,#6b5a50)}
+/* Live Clio */
+#clio.live .stage{aspect-ratio:2/3;max-width:360px;width:100%;border-radius:14px;overflow:hidden;background:var(--panel2,#e9e3d8)}
+#clio.live .stage .thumb{height:100%}
+.cliovideo{width:100%;height:100%;object-fit:cover;display:block}
+.cliobox{margin-top:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cliobox .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);max-width:560px}
+.cliobox .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+.cliobox .consent a{color:var(--red)}
+.cliobox .btn[disabled]{opacity:.45;cursor:not-allowed}
+.cliobox .btn.ghost{background:transparent;border:2px solid var(--red);color:var(--red)}
+.cliomsg{min-height:1.4em;font-weight:600;color:var(--ink,#2b1d16)}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.cliobox [hidden]{display:none!important}
+/* Legal notice & privacy */
+.legal{max-width:760px;padding-top:40px;padding-bottom:60px}
+.legal h1{margin-bottom:6px}
+.legal h2{font-size:24px;margin:34px 0 10px}
+.legal p,.legal li{line-height:1.65}
+.legal .upd{color:var(--soft);font-size:15px}
+.legal address{font-style:normal;line-height:1.6}
+footer .legal-link{color:inherit;text-decoration:underline}

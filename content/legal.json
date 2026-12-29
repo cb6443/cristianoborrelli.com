@@ -1,0 +1,137 @@
+{
+  "_help": "Legal notice (Impressum) and privacy notice, one page per language. Fill in the PASTE fields. In the texts: {name}, {address} and {email} are filled in from the fields below; [text](link) makes a link. The e-mail address is shown in a spam-resistant way. 'vat' is shown only if not empty.",
+  "updated": "2026-12-29",
+  "name": "Cristiano Borrelli",
+  "street": "Gartenstraße 6b",
+  "city": "85521 Ottobrunn",
+  "country": {"en": "Germany", "it": "Germania", "de": "Deutschland"},
+  "email_user": "info.cristianoborrelli",
+  "email_domain": "gmail.com",
+  "vat": "",
+  "en": {
+    "title": "Legal notice & privacy",
+    "updated": "Last updated",
+    "vatLabel": "VAT ID",
+    "sections": [
+      {"id": "imprint", "h": "Legal notice", "p": [
+        "Information according to § 5 DDG (German Digital Services Act):",
+        "{address}",
+        "E-mail: {email}",
+        "Responsible for the content according to § 18 (2) MStV: {name}, address as above."
+      ]},
+      {"id": "privacy", "h": "Privacy in brief", "p": [
+        "This website sets no cookies, uses no analytics and no advertising, and loads no fonts or scripts from other companies. The only exception is the bot check on the “Ask the Archeologist” page.",
+        "Nothing is stored about you unless you start a conversation with Clio and agree to it beforehand. Even then, what you said is anonymised automatically after five days."
+      ]},
+      {"id": "controller", "h": "Who is responsible", "p": [
+        "Responsible for data processing on this website (controller under the GDPR) is {name}, {address}, e-mail {email}."
+      ]},
+      {"id": "hosting", "h": "Hosting", "p": [
+        "The website is hosted by GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you open a page, your browser sends technical data to GitHub's servers, such as your IP address, the time, the page requested and your browser type. GitHub needs these data to deliver the page and to protect its service. I have no access to these server logs and keep none myself.",
+        "Legal basis: Art. 6 (1) (f) GDPR (legitimate interest in delivering the website securely). See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+      ]},
+      {"id": "links", "h": "Links to other websites", "p": [
+        "Links to Amazon, YouTube and other websites are plain links. Nothing is sent to these companies until you click one. After that, their own privacy rules apply."
+      ]},
+      {"id": "clio", "h": "Talking to Clio", "p": [
+        "On the “Ask the Archeologist” page you can talk to Clio, an AI-generated archaeologist, by voice. This happens only if you tick the consent box and press the button. Legal basis: your consent, Art. 6 (1) (a) GDPR. You can stop at any time by ending the conversation or closing the page.",
+        "Bot check: to keep automated programs out, the page uses Cloudflare Turnstile (Cloudflare Inc., USA). It checks technical data from your browser, including your IP address, and does not set tracking cookies. Legal basis: Art. 6 (1) (f) GDPR (protection against abuse and costs).",
+        "Daily limit: each visitor can have one conversation per day. For this, a scrambled code made from your IP address (a salted hash, which cannot be turned back into the address) is kept for one day and then deleted. Your IP address itself is not stored.",
+        "Your voice: your voice is sent live to the services that make the conversation possible. I do not record audio or video. The services are: LiveKit (transmission; servers in Germany), Deepgram (speech recognition), Anthropic (Clio's answers), ElevenLabs (Clio's voice), LemonSlice (Clio's video) and Cloudflare (access control and database). They process the data on my behalf and according to their own terms.",
+        "The text: the text of your questions and Clio's answers is stored, together with the language, length and date of the conversation, so that I can keep an eye on costs and improve Clio. After five days (at the latest within six), every conversation is anonymised automatically: your questions are replaced by a neutral topic line without personal details, any personal details are removed from Clio's answers, and the exact time is removed. After that, nothing can be traced back to you. The anonymised text is kept for up to one year, for example to produce Clio's answers as audio and video in English, Italian and German.",
+        "Please do not mention personal details (your name, address, health and so on) in a conversation. Clio does not need them."
+      ]},
+      {"id": "transfers", "h": "Transfers outside the EU", "p": [
+        "Some of the services named above are based in the USA. Data are transferred there on the basis of the EU Commission's adequacy decision for the EU–US Data Privacy Framework or of the EU standard contractual clauses."
+      ]},
+      {"id": "rights", "h": "Your rights", "p": [
+        "You have the right to access, rectification, erasure and restriction of processing of your data, to data portability and to object to processing. You can withdraw your consent at any time with effect for the future. Write to {email}. Because conversations with Clio are stored without your name or IP address, I can find a conversation within the first five days only if you tell me roughly when it took place.",
+        "You also have the right to complain to a data protection supervisory authority, for example the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany."
+      ]}
+    ]
+  },
+  "it": {
+    "title": "Note legali e privacy",
+    "updated": "Ultimo aggiornamento",
+    "vatLabel": "Partita IVA",
+    "sections": [
+      {"id": "imprint", "h": "Note legali", "p": [
+        "Informazioni ai sensi del § 5 DDG (legge tedesca sui servizi digitali):",
+        "{address}",
+        "E-mail: {email}",
+        "Responsabile dei contenuti ai sensi del § 18, comma 2, MStV: {name}, indirizzo come sopra."
+      ]},
+      {"id": "privacy", "h": "La privacy in breve", "p": [
+        "Questo sito non imposta cookie, non usa strumenti di analisi né pubblicità e non carica caratteri o script da altre aziende. L'unica eccezione è il controllo anti-bot nella pagina “Chiedi all'archeologa”.",
+        "Non viene conservato nulla su di te, a meno che tu non avvii una conversazione con Clio dopo aver dato il tuo consenso. Anche in quel caso, ciò che hai detto viene reso anonimo automaticamente dopo cinque giorni."
+      ]},
+      {"id": "controller", "h": "Chi è responsabile", "p": [
+        "Il titolare del trattamento dei dati su questo sito ai sensi del GDPR è {name}, {address}, e-mail {email}."
+      ]},
+      {"id": "hosting", "h": "Hosting", "p": [
+        "Il sito è ospitato da GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Quando apri una pagina, il tuo browser invia ai server di GitHub dati tecnici come l'indirizzo IP, l'ora, la pagina richiesta e il tipo di browser. GitHub ne ha bisogno per consegnare la pagina e proteggere il proprio servizio. Io non ho accesso a questi registri e non ne conservo.",
+        "Base giuridica: art. 6, par. 1, lett. f) GDPR (legittimo interesse a fornire il sito in modo sicuro). Vedi l'[informativa di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+      ]},
+      {"id": "links", "h": "Link ad altri siti", "p": [
+        "I link ad Amazon, YouTube e altri siti sono semplici collegamenti. A queste aziende non viene inviato nulla finché non ci clicchi. Da quel momento valgono le loro regole sulla privacy."
+      ]},
+      {"id": "clio", "h": "Parlare con Clio", "p": [
+        "Nella pagina “Chiedi all'archeologa” puoi parlare a voce con Clio, un'archeologa generata dall'intelligenza artificiale. Questo avviene solo se spunti la casella del consenso e premi il pulsante. Base giuridica: il tuo consenso, art. 6, par. 1, lett. a) GDPR. Puoi interrompere in qualsiasi momento terminando la conversazione o chiudendo la pagina.",
+        "Controllo anti-bot: per tenere lontani i programmi automatici, la pagina usa Cloudflare Turnstile (Cloudflare Inc., USA). Controlla dati tecnici del tuo browser, compreso l'indirizzo IP, e non imposta cookie di tracciamento. Base giuridica: art. 6, par. 1, lett. f) GDPR (protezione da abusi e costi).",
+        "Limite giornaliero: ogni visitatore può avere una conversazione al giorno. Per questo un codice cifrato ricavato dal tuo indirizzo IP (un hash con sale, da cui non si può risalire all'indirizzo) viene conservato per un giorno e poi cancellato. Il tuo indirizzo IP in sé non viene salvato.",
+        "La tua voce: la tua voce viene trasmessa in diretta ai servizi che rendono possibile la conversazione. Io non registro né audio né video. I servizi sono: LiveKit (trasmissione; server in Germania), Deepgram (riconoscimento vocale), Anthropic (le risposte di Clio), ElevenLabs (la voce di Clio), LemonSlice (il video di Clio) e Cloudflare (controllo degli accessi e database). Trattano i dati per mio conto e secondo le proprie condizioni.",
+        "Il testo: il testo delle tue domande e delle risposte di Clio viene conservato, insieme a lingua, durata e data della conversazione, per tenere sotto controllo i costi e migliorare Clio. Dopo cinque giorni (al più tardi entro sei) ogni conversazione viene resa anonima automaticamente: le tue domande sono sostituite da una riga neutra che ne indica l'argomento, senza dati personali; eventuali dati personali vengono tolti dalle risposte di Clio e l'orario esatto viene eliminato. Da quel momento non è più possibile risalire a te. Il testo anonimo viene conservato al massimo per un anno, per esempio per produrre le risposte di Clio in audio e video in inglese, italiano e tedesco.",
+        "Ti preghiamo di non citare dati personali (nome, indirizzo, salute e simili) durante la conversazione. A Clio non servono."
+      ]},
+      {"id": "transfers", "h": "Trasferimenti fuori dall'UE", "p": [
+        "Alcuni dei servizi indicati hanno sede negli Stati Uniti. I dati vi vengono trasferiti sulla base della decisione di adeguatezza della Commissione europea per l'EU–US Data Privacy Framework o delle clausole contrattuali tipo dell'UE."
+      ]},
+      {"id": "rights", "h": "I tuoi diritti", "p": [
+        "Hai diritto di accesso, rettifica, cancellazione e limitazione del trattamento dei tuoi dati, alla portabilità dei dati e di opporti al trattamento. Puoi revocare il consenso in qualsiasi momento con effetto per il futuro. Scrivi a {email}. Poiché le conversazioni con Clio sono conservate senza nome né indirizzo IP, nei primi cinque giorni posso trovare una conversazione solo se mi indichi più o meno quando è avvenuta.",
+        "Hai inoltre il diritto di presentare reclamo a un'autorità di controllo per la protezione dei dati, per esempio l'autorità bavarese competente (Bayerisches Landesamt für Datenschutzaufsicht, BayLDA), Promenade 18, 91522 Ansbach, Germania."
+      ]}
+    ]
+  },
+  "de": {
+    "title": "Impressum & Datenschutz",
+    "updated": "Stand",
+    "vatLabel": "USt-IdNr.",
+    "sections": [
+      {"id": "imprint", "h": "Impressum", "p": [
+        "Angaben gemäß § 5 DDG:",
+        "{address}",
+        "E-Mail: {email}",
+        "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: {name}, Anschrift wie oben."
+      ]},
+      {"id": "privacy", "h": "Datenschutz auf einen Blick", "p": [
+        "Diese Website setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von anderen Unternehmen. Einzige Ausnahme ist die Bot-Prüfung auf der Seite „Frag die Archäologin“.",
+        "Über Sie wird nichts gespeichert, es sei denn, Sie starten nach Ihrer Einwilligung ein Gespräch mit Clio. Auch dann wird das Gesagte nach fünf Tagen automatisch anonymisiert."
+      ]},
+      {"id": "controller", "h": "Verantwortlicher", "p": [
+        "Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist {name}, {address}, E-Mail {email}."
+      ]},
+      {"id": "hosting", "h": "Hosting", "p": [
+        "Die Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf einer Seite übermittelt Ihr Browser technische Daten an die Server von GitHub, etwa IP-Adresse, Uhrzeit, aufgerufene Seite und Browsertyp. GitHub benötigt diese Daten, um die Seite auszuliefern und den Dienst abzusichern. Ich habe keinen Zugriff auf diese Server-Logs und speichere selbst keine.",
+        "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren Bereitstellung der Website). Siehe die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+      ]},
+      {"id": "links", "h": "Links zu anderen Websites", "p": [
+        "Links zu Amazon, YouTube und anderen Websites sind einfache Verweise. An diese Unternehmen wird nichts übertragen, bevor Sie darauf klicken. Danach gelten deren Datenschutzbestimmungen."
+      ]},
+      {"id": "clio", "h": "Gespräche mit Clio", "p": [
+        "Auf der Seite „Frag die Archäologin“ können Sie per Sprache mit Clio sprechen, einer KI-generierten Archäologin. Das geschieht nur, wenn Sie das Einwilligungsfeld ankreuzen und den Knopf drücken. Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Sie können jederzeit abbrechen, indem Sie das Gespräch beenden oder die Seite schließen.",
+        "Bot-Prüfung: Um automatisierte Programme fernzuhalten, nutzt die Seite Cloudflare Turnstile (Cloudflare Inc., USA). Dabei werden technische Daten Ihres Browsers einschließlich der IP-Adresse geprüft; Tracking-Cookies werden nicht gesetzt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch und Kosten).",
+        "Tageslimit: Jeder Besucher kann ein Gespräch pro Tag führen. Dafür wird ein aus Ihrer IP-Adresse gebildeter, verschlüsselter Code (ein gesalzener Hash, aus dem sich die Adresse nicht zurückrechnen lässt) einen Tag lang aufbewahrt und dann gelöscht. Ihre IP-Adresse selbst wird nicht gespeichert.",
+        "Ihre Stimme: Ihre Stimme wird live an die Dienste übertragen, die das Gespräch ermöglichen. Ich zeichne weder Ton noch Bild auf. Die Dienste sind: LiveKit (Übertragung; Server in Deutschland), Deepgram (Spracherkennung), Anthropic (Clios Antworten), ElevenLabs (Clios Stimme), LemonSlice (Clios Video) und Cloudflare (Zugangskontrolle und Datenbank). Sie verarbeiten die Daten in meinem Auftrag und nach ihren eigenen Bedingungen.",
+        "Der Text: Der Text Ihrer Fragen und der Antworten von Clio wird zusammen mit Sprache, Dauer und Datum des Gesprächs gespeichert, damit ich die Kosten im Blick behalten und Clio verbessern kann. Nach fünf Tagen (spätestens innerhalb von sechs) wird jedes Gespräch automatisch anonymisiert: Ihre Fragen werden durch eine neutrale Themenzeile ohne persönliche Angaben ersetzt, persönliche Angaben werden aus Clios Antworten entfernt und die genaue Uhrzeit wird gelöscht. Danach lässt sich nichts mehr auf Sie zurückführen. Der anonymisierte Text wird höchstens ein Jahr aufbewahrt, zum Beispiel um Clios Antworten als Audio und Video auf Englisch, Italienisch und Deutsch zu produzieren.",
+        "Bitte nennen Sie im Gespräch keine persönlichen Angaben (Name, Adresse, Gesundheit und Ähnliches). Clio braucht sie nicht."
+      ]},
+      {"id": "transfers", "h": "Übermittlung in Drittländer", "p": [
+        "Einige der genannten Dienste haben ihren Sitz in den USA. Die Übermittlung dorthin erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework oder der EU-Standardvertragsklauseln."
+      ]},
+      {"id": "rights", "h": "Ihre Rechte", "p": [
+        "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen die Verarbeitung. Eine Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Schreiben Sie an {email}. Da Gespräche mit Clio ohne Namen und IP-Adresse gespeichert werden, kann ich ein Gespräch in den ersten fünf Tagen nur finden, wenn Sie mir ungefähr sagen, wann es stattfand.",
+        "Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach."
+      ]}
+    ]
+  }
+}

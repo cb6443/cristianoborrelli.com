@@ -15,6 +15,10 @@ SITE = json.loads((C / "site.json").read_text(encoding="utf-8"))
 ARTS = json.loads((C / "articles.json").read_text(encoding="utf-8"))
 FACTS = json.loads((C / "factchecks.json").read_text(encoding="utf-8"))
 SHORTS = json.loads((C / "shorts.json").read_text(encoding="utf-8"))
+_cl = C / "clio.json"
+CLIO = json.loads(_cl.read_text(encoding="utf-8")) if _cl.exists() else {"enabled": False}
+LEGAL = json.loads((C / "legal.json").read_text(encoding="utf-8"))
+LEGAL_SLUGS = {"en": "legal", "it": "note-legali", "de": "impressum"}
 MOTIFS = json.loads((C / "motifs.json").read_text(encoding="utf-8"))
 PAGES = json.loads((C / "pages.json").read_text(encoding="utf-8"))
 # Article texts can live in their own file, content/articles/<id>.json.
@@ -68,6 +72,28 @@ DEFAULT_UI = {
                  "de": {"women": "Die Frauen hinter den Kaisern: was die Quellen sagen, wo sie schweigen und was Historiker seitdem vermuten.",
                         "power": "Tiberius, Sejan, Caligula, Claudius und Vespasian: Macht in Rom von 31 bis 75 n. Chr.",
                         "life": "Wie einfache Römer lebten, aßen, schrieben und reisten, und die Orte, an denen die Geschichte spielt."}},
+    "liveT": {"en": "Ask the Archeologist", "it": "Chiedi all'archeologa", "de": "Frag die Archäologin"},
+    "liveP": {"en": "Talk to Clio, out loud, in English, Italian or German. Ask her anything about Rome in the age of Caenis: she answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess. Each conversation lasts up to 90 seconds.",
+              "it": "Parla con Clio, a voce, in italiano, inglese o tedesco. Chiedile qualsiasi cosa sulla Roma di Caenis: risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Ogni conversazione dura fino a 90 secondi.",
+              "de": "Sprich mit Clio, laut, auf Deutsch, Englisch oder Italienisch. Frag sie alles über das Rom der Caenis: Sie antwortet aus Sueton, Tacitus, Cassius Dio und Josephus und sagt klar, wann eine Geschichte eine spätere Vermutung ist. Jedes Gespräch dauert bis zu 90 Sekunden."},
+    "liveConsent": {"en": "I agree that my microphone is used for this conversation and that my questions and Clio's answers are stored as text (no audio, no IP address). After five days they are anonymised automatically.",
+                    "it": "Accetto che il mio microfono venga usato per questa conversazione e che le mie domande e le risposte di Clio siano conservate come testo (senza audio e senza indirizzo IP). Dopo cinque giorni vengono rese anonime automaticamente.",
+                    "de": "Ich bin einverstanden, dass mein Mikrofon für dieses Gespräch genutzt wird und meine Fragen und Clios Antworten als Text gespeichert werden (ohne Ton, ohne IP-Adresse). Nach fünf Tagen werden sie automatisch anonymisiert."},
+    "livePrivacy": {"en": "Privacy notice", "it": "Informativa sulla privacy", "de": "Datenschutzerklärung"},
+    "liveStart": {"en": "Talk to Clio", "it": "Parla con Clio", "de": "Mit Clio sprechen"},
+    "liveEnd": {"en": "End conversation", "it": "Termina la conversazione", "de": "Gespräch beenden"},
+    "liveMsg": {"en": {"coming": "Clio is on her way…", "live": "Clio is listening: ask your question.", "ended": "Thank you for the conversation!",
+                       "daily": "You have already talked to Clio today. Come back tomorrow!", "monthly": "Clio is resting until next month. Meanwhile, watch her Shorts below.",
+                       "busy": "Clio is talking to other visitors. Please try again in a minute.", "bot": "The security check failed. Please reload the page.",
+                       "mic": "Clio needs your microphone to hear you.", "error": "Something went wrong. Please try again later.", "left": "s left"},
+                "it": {"coming": "Clio sta arrivando…", "live": "Clio ti ascolta: fai la tua domanda.", "ended": "Grazie per la conversazione!",
+                       "daily": "Oggi hai già parlato con Clio. Torna domani!", "monthly": "Clio si riposa fino al mese prossimo. Nel frattempo, guarda i suoi Shorts qui sotto.",
+                       "busy": "Clio sta parlando con altri visitatori. Riprova tra un minuto.", "bot": "Il controllo di sicurezza non è riuscito. Ricarica la pagina.",
+                       "mic": "Clio ha bisogno del tuo microfono per sentirti.", "error": "Qualcosa è andato storto. Riprova più tardi.", "left": "s rimasti"},
+                "de": {"coming": "Clio ist auf dem Weg…", "live": "Clio hört zu: Stell deine Frage.", "ended": "Danke für das Gespräch!",
+                       "daily": "Du hast heute schon mit Clio gesprochen. Komm morgen wieder!", "monthly": "Clio ruht sich bis zum nächsten Monat aus. Schau dir bis dahin ihre Shorts unten an.",
+                       "busy": "Clio spricht gerade mit anderen Besuchern. Versuch es in einer Minute noch einmal.", "bot": "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte lade die Seite neu.",
+                       "mic": "Clio braucht dein Mikrofon, um dich zu hören.", "error": "Etwas ist schiefgelaufen. Bitte versuch es später noch einmal.", "left": "s übrig"}},
     "askT": {"en": "Ask the Archeologist: coming soon", "it": "Chiedi all'archeologa: in arrivo", "de": "Frag die Archäologin: demnächst"},
     "askP": {"en": "Soon you will be able to ask our guide Clio anything about Rome. She answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess. Until then, watch the Shorts.",
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
@@ -219,8 +245,7 @@ def head(lang, title, desc, path, alternates, og_type="website", jsonld=None, no
 {og_img}
 <meta name="author" content="{e(SITE['author'])}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {ld}
 </head>
@@ -280,7 +305,8 @@ def promo(lang):
 
 def footer(lang):
     return f"""<footer><div class="wrap"><span>© {datetime.date.today().year} ALMOST · {e(SITE['author'])}</span>
-<span>{e(ui(lang, "footSrc") or "Historical notes cite Suetonius, Tacitus, Cassius Dio and Josephus.")}</span></div></footer>
+<span>{e(ui(lang, "footSrc") or "Historical notes cite Suetonius, Tacitus, Cassius Dio and Josephus.")}</span>
+<a class="legal-link" href="{legal_path(lang)}">{e(LEGAL[lang]["title"])}</a></div></footer>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -430,6 +456,60 @@ def facts_page(lang):
     return page
 
 
+def clio_section(lang):
+    art = f'<div class="thumb clioart">{thumb("tablet", "women", "clio", find_image("", "clio"), "Clio")}</div>'
+    if not CLIO.get("enabled"):
+        return (f'<section id="clio"><div class="wrap">{art}'
+                f'<div><h1>{e(ui(lang, "askT"))}</h1><p>{e(ui(lang, "askP"))}</p></div></div></section>')
+    msgs = json.dumps(ui(lang, "liveMsg"), ensure_ascii=False)
+    priv = CLIO.get("privacy", {}).get(lang, "") or legal_path(lang) + "#clio"
+    priv_link = f' <a href="{e(priv)}">{e(ui(lang, "livePrivacy"))}</a>' if priv else ""
+    return f"""<section id="clio" class="live"><div class="wrap">
+  <div class="stage" id="clioStage">{art}</div>
+  <div><h1>{e(ui(lang, "liveT"))}</h1><p>{e(ui(lang, "liveP"))}</p>
+    <div class="cliobox" id="clioBox" data-gk="{e(CLIO["gatekeeper"])}" data-lang="{lang}" data-msgs='{e(msgs)}'>
+      <label class="consent"><input type="checkbox" id="clioConsent"> <span>{e(ui(lang, "liveConsent"))}{priv_link}</span></label>
+      <div id="clioTs" data-sitekey="{e(CLIO["turnstileSiteKey"])}"></div>
+      <button class="btn" id="clioStart" type="button" disabled>{e(ui(lang, "liveStart"))}</button>
+      <button class="btn ghost" id="clioEnd" type="button" hidden>{e(ui(lang, "liveEnd"))}</button>
+      <p class="cliomsg" id="clioMsg" role="status" aria-live="polite"></p>
+    </div></div>
+</div></section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<script src="/assets/clio.js" defer></script>"""
+
+
+def legal_path(lang):
+    return f"/{lang}/{LEGAL_SLUGS[lang]}/"
+
+
+def legal_page(lang):
+    """Legal notice (Impressum) and privacy notice, from content/legal.json."""
+    L, T = LEGAL, LEGAL[lang]
+    alts = {l: legal_path(l) for l in LANGS}
+    # The e-mail address is put together by a script, so that spam robots don't find it in the page.
+    mail = (f'<span class="mail" data-u="{e(L["email_user"])}" data-d="{e(L["email_domain"])}">'
+            f'{e(L["email_user"])} [at] {e(L["email_domain"])}</span>')
+    addr = f'<address>{e(L["name"])}<br>{e(L["street"])}<br>{e(L["city"])}<br>{e(L["country"][lang])}</address>'
+    def fill(t):
+        if t.strip() == "{address}":
+            return addr + (f'<p>{e(T["vatLabel"])}: {e(L["vat"])}</p>' if L.get("vat") else "")
+        h = e(t).replace("{name}", e(L["name"])).replace("{email}", mail)
+        h = h.replace("{address}", e(f'{L["street"]}, {L["city"]}, {L["country"][lang]}'))
+        h = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', h)
+        return f"<p>{h}</p>"
+    body = "".join(f'<h2 id="{s["id"]}">{e(s["h"])}</h2>' + "".join(fill(t) for t in s["p"]) for s in T["sections"])
+    page = head(lang, f'{T["title"]} | ALMOST', T["sections"][1]["p"][0][:155], legal_path(lang), alts, noindex=True)
+    page += header(lang, alts)
+    page += f"""<main><section><div class="wrap legal">
+<h1>{e(T["title"])}</h1><p class="upd">{e(T["updated"])}: {e(L["updated"])}</p>
+{body}
+</div></section></main>
+<script>document.querySelectorAll(".mail").forEach(function(s){{var a=document.createElement("a");a.href="mailto:"+s.dataset.u+"@"+s.dataset.d;a.textContent=s.dataset.u+"@"+s.dataset.d;s.replaceWith(a);}});</script>
+"""
+    return page + footer(lang)
+
+
 def ask_page(lang):
     alts = page_alts("ask")
     def short(i, s):
@@ -444,10 +524,7 @@ def ask_page(lang):
     page = head(lang, f'{seo(lang, "cats", {}).get("ask", ui(lang, "nAsk"))} | ALMOST', ui(lang, "askP")[:155].rsplit(" ", 1)[0], page_path("ask", lang), alts)
     page += header(lang, alts, "ask")
     page += f"""<main>
-<section id="clio"><div class="wrap">
-  <div class="thumb clioart">{thumb("tablet", "women", "clio", find_image("", "clio"), "Clio")}</div>
-  <div><h1>{e(ui(lang, "askT"))}</h1><p>{e(ui(lang, "askP"))}</p></div>
-</div></section>
+{clio_section(lang)}
 <section id="shorts"><div class="wrap">
   <h2>{e(ui(lang, "shT"))}</h2><p class="sub">{e(ui(lang, "shS"))}</p>
   <div class="reel" id="reel" tabindex="0">{reel}</div>
@@ -588,6 +665,7 @@ def main():
             pages[page_path(k, l)] = category_page(k, l)
         pages[page_path("facts", l)] = facts_page(l)
         pages[page_path("ask", l)] = ask_page(l)
+        pages[legal_path(l)] = legal_page(l)
         for a in ARTS:
             pages[art_path(a, l)] = article(a, l)
     pages["/404.html"] = not_found()
