@@ -9,6 +9,7 @@
  },
  {
   "motif": "cliff",
+  "video": {"en": "why-capri-en.mp4", "it": "why-capri-it.mp4", "de": "why-capri-de.mp4"}, 
   "en": "Why Capri?",
   "it": "Perché Capri?",
   "de": "Warum Capri?"

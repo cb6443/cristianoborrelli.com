@@ -208,3 +208,12 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .legal .upd{color:var(--soft);font-size:15px}
 .legal address{font-style:normal;line-height:1.6}
 footer .legal-link{color:inherit;text-decoration:underline}
+
+/* Shorts played on the page */
+button.short{all:unset;box-sizing:border-box;cursor:pointer;display:block;flex:0 0 190px;scroll-snap-align:start;align-self:flex-start;text-align:left}
+button.short:hover h3,button.short:focus-visible h3{color:var(--red)}
+button.short:focus-visible .v{outline:3px solid var(--red);outline-offset:2px}
+.splayer{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.splayer::backdrop{background:rgba(20,10,8,.85)}
+.splayer video{display:block;height:min(88vh,calc(92vw*16/9));width:auto;aspect-ratio:9/16;border-radius:10px;background:#000}
+.sclose{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#2b1d16;font-size:24px;line-height:36px;cursor:pointer}

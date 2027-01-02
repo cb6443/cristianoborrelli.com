@@ -94,6 +94,7 @@ DEFAULT_UI = {
                        "daily": "Du hast heute schon mit Clio gesprochen. Komm morgen wieder!", "monthly": "Clio ruht sich bis zum nächsten Monat aus. Schau dir bis dahin ihre Shorts unten an.",
                        "busy": "Clio spricht gerade mit anderen Besuchern. Versuch es in einer Minute noch einmal.", "bot": "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte lade die Seite neu.",
                        "mic": "Clio braucht dein Mikrofon, um dich zu hören.", "error": "Etwas ist schiefgelaufen. Bitte versuch es später noch einmal.", "left": "s übrig"}},
+    "close": {"en": "Close", "it": "Chiudi", "de": "Schließen"},
     "askT": {"en": "Ask the Archeologist: coming soon", "it": "Chiedi all'archeologa: in arrivo", "de": "Frag die Archäologin: demnächst"},
     "askP": {"en": "Soon you will be able to ask our guide Clio anything about Rome. She answers from Suetonius, Tacitus, Cassius Dio and Josephus, and says clearly when a story is a later guess. Until then, watch the Shorts.",
              "it": "Presto potrai chiedere alla nostra guida Clio qualsiasi cosa su Roma. Risponde da Svetonio, Tacito, Cassio Dione e Giuseppe Flavio, e dice chiaramente quando una storia è un'ipotesi posteriore. Nel frattempo, guarda gli Shorts.",
@@ -513,14 +514,34 @@ def legal_page(lang):
 def ask_page(lang):
     alts = page_alts("ask")
     def short(i, s):
-        # A Short with a "url" links to YouTube; "lang" marks a video in another language.
-        tag, href = ("a", f' href="{e(s["url"])}" target="_blank" rel="noopener"') if s.get("url") else ("div", "")
-        vl = s.get("lang")
+        # "video": {"en": "file.mp4", ...} in assets/video/ -> played on the page (page language first, else English).
+        # "url" (a link, or {"en": link, ...}) -> YouTube; "lang" marks a linked video in another language.
+        videos = s.get("video") or {}
+        vfile = videos.get(lang) or videos.get("en")
+        vl = lang if videos.get(lang) else ("en" if vfile else s.get("lang"))
+        url = s.get("url")
+        if isinstance(url, dict):
+            url = url.get(lang) or url.get("en")
+        if vfile:
+            tag, attrs = "button", f' type="button" data-video="/assets/video/{e(vfile)}" aria-label="{e(s[lang])}"'
+        elif url:
+            tag, attrs = "a", f' href="{e(url)}" target="_blank" rel="noopener"'
+        else:
+            tag, attrs = "div", ""
         note = f'<span class="sl">{e(ui(lang, "inLang")[vl])}</span>' if vl and vl != lang else ""
-        return (f'<{tag} class="short"{href}><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
+        return (f'<{tag} class="short"{attrs}><div class="v">{thumb(s["motif"], "women", f"r{i}", find_image("shorts", str(i + 1)), s[lang])}'
                 f'<svg class="play" viewBox="0 0 160 284" aria-hidden="true"><circle cx="80" cy="142" r="26" fill="rgba(0,0,0,.45)"/>'
                 f'<path d="M72 128l22 14-22 14z" fill="#fff"/></svg></div><h3>{e(s[lang])}</h3>{note}</{tag}>')
     reel = "".join(short(i, s) for i, s in enumerate(SHORTS))
+    player = ("" if not any(s.get("video") for s in SHORTS) else
+              f'<dialog id="shortPlayer" class="splayer"><button type="button" class="sclose" aria-label="{e(ui(lang, "close"))}">×</button>'
+              '<video controls playsinline preload="none"></video></dialog>'
+              '<script>(function(){var d=document.getElementById("shortPlayer"),v=d.querySelector("video");'
+              'document.querySelectorAll(".short[data-video]").forEach(function(b){b.addEventListener("click",function(){'
+              'v.src=b.dataset.video;d.showModal();v.play().catch(function(){});});});'
+              'function shut(){v.pause();v.removeAttribute("src");v.load();}'
+              'd.querySelector(".sclose").addEventListener("click",function(){d.close();});'
+              'd.addEventListener("close",shut);d.addEventListener("click",function(ev){if(ev.target===d)d.close();});})();</script>')
     page = head(lang, f'{seo(lang, "cats", {}).get("ask", ui(lang, "nAsk"))} | ALMOST', ui(lang, "askP")[:155].rsplit(" ", 1)[0], page_path("ask", lang), alts)
     page += header(lang, alts, "ask")
     page += f"""<main>
@@ -531,6 +552,7 @@ def ask_page(lang):
   <div class="sbar"><button id="prev" type="button" aria-label="Previous">‹</button><button id="next" type="button" aria-label="Next">›</button></div>
   <p class="note">{e(ui(lang, "shN"))}</p>
 </div></section>
+{player}
 </main>"""
     page += footer(lang)
     return page
